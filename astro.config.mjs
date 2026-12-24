@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import { loadEnv } from "vite";
 import { generalConfig } from "./src/site.config";
 import favicons from "astro-favicons";
 import icon from "astro-icon";
@@ -9,25 +10,11 @@ import robotsTxt from "astro-robots-txt";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
-const env = process.env.ASTRO_ENV ?? "dev";
-
-const mapEnvDomain = {
-  dev: {
-    site: "http://localhost:4321",
-  },
-  ci: {
-    site: "http://localhost:4321",
-  },
-  prod: {
-    site: "https://karl-mantle.github.io",
-  },
-};
+const env = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
 
 // https://astro.build/config
 export default defineConfig({
-  // @ts-expect-error - site is dynamically set based on environment
-  site: mapEnvDomain[env].site,
-  base: "/astro-skeleton/",
+  site: env.SITE_URL ?? "http://localhost:4321",
   integrations: [
     favicons({
       // ! install original astro-favicons if using standard domain, if using base e.g. GitHub Pages use fork
