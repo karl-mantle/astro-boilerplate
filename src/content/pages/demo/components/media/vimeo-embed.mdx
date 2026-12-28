@@ -4,22 +4,22 @@ description: "Demo page for the Vimeo Embed component. See usage, examples, attr
 slug: "components/media/vimeo-embed"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
 
 <Section class="mt-20" columns={1}>
-<Markdown>
+<Prose>
 
 # Vimeo Embed
 
 Lightweight Vimeo videos using a [fork](https://github.com/karl-mantle/lite-vimeo-embed) of [`lite-vimeo-embed`](https://github.com/luwes/lite-vimeo-embed). Supports using a custom preview image and title.
 
-</Markdown>
+</Prose>
 
-import Vimeo from "~/components/media/videos/Vimeo.astro";
+import EmbedVimeo from "~/components/media/EmbedVimeo.astro";
 import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 
-<Vimeo
+<EmbedVimeo
   url="https://vimeo.com/170585872"
   title="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 labore et dolore magna aliqua."
@@ -32,13 +32,13 @@ labore et dolore magna aliqua."
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ## How to use
 
 ```mdx
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 # Vimeo Embed
 
@@ -46,12 +46,12 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 
-import Vimeo from "~/components/media/videos/Vimeo.astro";
+import EmbedVimeo from "~/components/media/EmbedVimeo.astro";
 import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 
-<Vimeo
+<EmbedVimeo
   url="https://vimeo.com/170585872"
   title="Example title to display"
   image={{
@@ -82,31 +82,31 @@ import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 - `alt` — string  
   _(optional)_ Alt text for the image, defaults to empty string `""`.
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ## More examples
 
-</Markdown>
+</Prose>
 
 import PreviewImage2 from "~/assets/jpg/dylann-hendricks-67c1geZr1eE-unsplash.jpg";
 
-<Vimeo
+<EmbedVimeo
   url="https://vimeo.com/170585872"
   image={{
     src: PreviewImage2,
   }}
 />
 
-<Vimeo url="https://vimeo.com/108018156" title="An example video without a custom preview image" />
+<EmbedVimeo url="https://vimeo.com/108018156" title="An example video without a custom preview image" />
 
 </Section>
 
 <Section class="mb-4 md:mb-12" columns={1}>
-<Markdown>
+<Prose>
 
 ---
 
@@ -125,5 +125,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>

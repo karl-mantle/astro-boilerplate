@@ -1,5 +1,5 @@
 ---
-import TextBtn from "~/components/ui/buttons/TextBtn.astro";
+import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 import { footerNavigation } from "~/site.config";
 
 type MenuItem = {
@@ -29,9 +29,9 @@ const menuTree = createMenuTree(footerNavigation as MenuItem[]);
         <li class="flex flex-col">
           <div class="flex flex-col">
             {item.url ? (
-              <TextBtn class="!font-semibold" label={item.label} href={item.url} />
+              <ButtonText class="!font-semibold" label={item.label} href={item.url} />
             ) : (
-              <TextBtn class="!font-semibold" label={item.label} />
+              <ButtonText class="!font-semibold" label={item.label} />
             )}
           </div>
 
@@ -39,7 +39,7 @@ const menuTree = createMenuTree(footerNavigation as MenuItem[]);
             <ul class="flex flex-col" aria-label={`${item.label} links`}>
               {item.children.map((child: MenuItem) => (
                 <li class="flex flex-col">
-                  <TextBtn label={child.label} href={child.url} />
+                  <ButtonText label={child.label} href={child.url} />
                 </li>
               ))}
             </ul>

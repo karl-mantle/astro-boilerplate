@@ -4,11 +4,11 @@ description: "Demo page for the CTA banner component. See usage, examples, attri
 slug: "components/banners/cta"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
 
 <Section class="mt-20">
-<Markdown>
+<Prose>
 
 # CTA banner
 
@@ -16,12 +16,12 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 </Section>
 
-import CtaBanner from "~/components/banners/Cta.astro";
+import BannerCta from "~/components/blocks/BannerCta.astro";
 
-<CtaBanner
+<BannerCta
   heading="Lorem ipsum dolor sit amet, consectetur!"
   btns={[
     {
@@ -34,13 +34,13 @@ import CtaBanner from "~/components/banners/Cta.astro";
 />
 
 <Section>
-<Markdown>
+<Prose>
 
 ## How to use
 
 ```mdx
 <Section>
-<Markdown>
+<Prose>
 
 # CTA banner
 
@@ -48,12 +48,12 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 </Section>
 
-import CtaBanner from "~/components/banners/Cta.astro";
+import BannerCta from "~/components/blocks/BannerCta.astro";
 
-<CtaBanner
+<BannerCta
   heading="Lorem ipsum dolor sit amet, consectetur!"
   btns={[
     {
@@ -93,18 +93,18 @@ The `btns` prop is an array of `btn` objects.
 
 - [Material Symbols icons reference](https://icon-sets.iconify.design/material-symbols/)
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section>
-<Markdown>
+<Prose>
 
 ## More examples
 
-</Markdown>
+</Prose>
 </Section>
 
-<CtaBanner
+<BannerCta
   class="mb-4 md:mb-8"
   heading="Lorem ipsum dolor sit amet, consectetur adipiscing elit"
   description="Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -123,7 +123,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
   ]}
 />
 
-<CtaBanner
+<BannerCta
   class="mb-4 md:mb-8"
   heading="Ut enim ad minim veniam"
   description="Lorem ipsum dolor sit amet, consectetur adipiscing elit quis nostrud exercitation ullamco
@@ -137,7 +137,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
   ]}
 />
 
-<CtaBanner
+<BannerCta
   class="mb-4 md:mb-8"
   heading="Our latest quarterly report is available now"
   btns={[
@@ -151,7 +151,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
 />
 
 <Section class="mb-4 md:mb-12">
-<Markdown>
+<Prose>
 
 ---
 
@@ -170,5 +170,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>

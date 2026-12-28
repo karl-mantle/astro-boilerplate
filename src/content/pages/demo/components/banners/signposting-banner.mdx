@@ -4,12 +4,12 @@ description: "Demo page for the Signposting banner component. See usage, example
 slug: "components/banners/signposting"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
-import SignpostingBanner from "~/components/banners/Signposting.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
+import ListSignposting from "~/components/blocks/ListSignposting.astro";
 
 <Section class="mt-20">
-<Markdown>
+<Prose>
 
 # Signposting banner
 
@@ -17,10 +17,10 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 </Section>
 
-<SignpostingBanner
+<ListSignposting
   heading="Lorem ipsum dolor sit amet, consectetur!"
   btns={[
     {
@@ -62,13 +62,13 @@ laboris nisi ut aliquip ex ea commodo consequat.
 />
 
 <Section>
-<Markdown>
+<Prose>
 
 ## How to use
 
 ```mdx
 <Section>
-<Markdown>
+<Prose>
 
 # Signposting banner
 
@@ -76,12 +76,12 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 </Section>
 
-import SignpostingBanner from "~/components/banners/Signposting.astro";
+import ListSignposting from "~/components/blocks/ListSignposting.astro";
 
-<SignpostingBanner
+<ListSignposting
   heading="Lorem ipsum dolor sit amet, consectetur!"
   btns={[
     {
@@ -146,18 +146,18 @@ import SignpostingBanner from "~/components/banners/Signposting.astro";
 
 - [Material Symbols icons reference](https://icon-sets.iconify.design/material-symbols/)
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section>
-<Markdown>
+<Prose>
 
 ## More examples
 
-</Markdown>
+</Prose>
 </Section>
 
-<SignpostingBanner
+<ListSignposting
   columns={2}
   class="bg-base-200 dark:bg-base-800 mb-4 md:mb-8"
   heading="Lorem ipsum dolor sit amet, consectetur adipiscing elit"
@@ -200,7 +200,7 @@ import SignpostingBanner from "~/components/banners/Signposting.astro";
   ]}
 />
 
-<SignpostingBanner
+<ListSignposting
   columns={4}
   class="mb-4 md:mb-8"
   heading="Ut enim ad minim veniam"
@@ -243,7 +243,7 @@ import SignpostingBanner from "~/components/banners/Signposting.astro";
   ]}
 />
 
-<SignpostingBanner
+<ListSignposting
   class="mb-4 md:mb-8"
   heading="Our latest quarterly report is available now"
   btns={[
@@ -286,7 +286,7 @@ import SignpostingBanner from "~/components/banners/Signposting.astro";
 />
 
 <Section class="mb-4 md:mb-12">
-<Markdown>
+<Prose>
 
 ---
 
@@ -305,5 +305,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>

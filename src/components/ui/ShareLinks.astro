@@ -1,6 +1,6 @@
 ---
 import { shareLinks, createShareUrl } from "~/lib/share";
-import IconBtn from "~/components/ui/buttons/IconBtn.astro";
+import ButtonIcon from "~/components/ui/buttons/ButtonIcon.astro";
 
 interface Props {
   description?: string;
@@ -26,7 +26,7 @@ const {
         .filter((link) => display.includes(link.name))
         .map((link) => (
           <li class="flex">
-            <IconBtn
+            <ButtonIcon
               icon={link.icon}
               iconSize={21}
               href={createShareUrl(link.name, title, url)}

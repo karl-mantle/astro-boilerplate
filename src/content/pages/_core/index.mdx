@@ -4,10 +4,10 @@ description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do ei
 slug: "index"
 ---
 
-import FullBackgroundHero from "~/components/heroes/FullBackground.astro";
+import HeroMediaBg from "~/components/blocks/HeroMediaBg.astro";
 import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 
-<FullBackgroundHero
+<HeroMediaBg
   heading="Netus et malesuada fames ac turpis egestas"
   description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium.
 "
@@ -18,12 +18,12 @@ import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
   }}
 />
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
-import RecentPosts from "~/components/collections/posts/RecentPosts.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
+import RecentPosts from "~/components/collections/RecentPosts.astro";
 
 <Section columns={1} class="mt-4 md:mt-12 mb-4 md:mb-12">
-<Markdown>
+<Prose>
 
 # astro-skeleton
 
@@ -35,13 +35,13 @@ laboris nisi ut aliquip ex ea commodo consequat.
 
 Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 
 <RecentPosts columns={4} max={4} variant="image" />
 
-<Markdown>
+<Prose>
 
 ## That's all folks!
 
-</Markdown>
+</Prose>
 </Section>

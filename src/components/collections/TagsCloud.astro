@@ -4,7 +4,7 @@ import type { HTMLAttributes } from "astro/types";
 import { collectionsConfig } from "~/site.config";
 import { getPostsTagsCount } from "~/lib/collections/posts";
 import slugify from "slugify";
-import TextBtn from "~/components/ui/buttons/TextBtn.astro";
+import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 
 interface Props extends HTMLAttributes<"ul"> {
   contentCollection: keyof DataEntryMap;
@@ -44,7 +44,7 @@ function getTagSize(count?: number): string {
   {
     filteredTags.map((tag) => (
       <li>
-        <TextBtn
+        <ButtonText
           style={`font-size: ${getTagSize(tag.count)}`}
           href={`${import.meta.env.BASE_URL}${tagsPermalink}${slugify(tag.label, { lower: true })}`}
           label={`#${tag.label.toLowerCase()}`}

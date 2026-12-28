@@ -1,9 +1,9 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import IconBtn from "~/components/ui/buttons/IconBtn.astro";
-import PrimaryBtn from "~/components/ui/buttons/PrimaryBtn.astro";
-import SecondaryBtn from "~/components/ui/buttons/SecondaryBtn.astro";
-import TextBtn from "~/components/ui/buttons/TextBtn.astro";
+import ButtonIcon from "~/components/ui/buttons/ButtonIcon.astro";
+import ButtonPrimary from "~/components/ui/buttons/ButtonPrimary.astro";
+import ButtonSecondary from "~/components/ui/buttons/ButtonSecondary.astro";
+import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 
 interface Props extends HTMLAttributes<"div"> {
   btns: {
@@ -23,7 +23,7 @@ const { btns, class: className, ...rest }: Partial<Props> = Astro.props;
     btns.map((btn) => (
       <>
         {btn.type === "primary" && (
-          <PrimaryBtn
+          <ButtonPrimary
             href={btn.href}
             label={btn.label}
             icon={btn.icon ?? ""}
@@ -31,7 +31,7 @@ const { btns, class: className, ...rest }: Partial<Props> = Astro.props;
           />
         )}
         {btn.type === "secondary" && (
-          <SecondaryBtn
+          <ButtonSecondary
             href={btn.href}
             label={btn.label}
             icon={btn.icon ?? ""}
@@ -39,7 +39,7 @@ const { btns, class: className, ...rest }: Partial<Props> = Astro.props;
           />
         )}
         {btn.type === "text" && (
-          <TextBtn
+          <ButtonText
             href={btn.href}
             label={btn.label}
             icon={btn.icon ?? ""}
@@ -47,7 +47,7 @@ const { btns, class: className, ...rest }: Partial<Props> = Astro.props;
           />
         )}
         {btn.type === "icon" && (
-          <IconBtn
+          <ButtonIcon
             href={btn.href}
             label={btn.label}
             icon={btn.icon ?? "material-symbols:indeterminate-question-box"}

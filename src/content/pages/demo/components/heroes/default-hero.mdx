@@ -4,12 +4,12 @@ description: "Demo page for the Default hero component. See usage, examples, att
 slug: "components/heroes/default"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
-import DefaultHero from "~/components/heroes/Default.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
+import HeroSimple from "~/components/blocks/HeroSimple.astro";
 import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 
-<DefaultHero
+<HeroSimple
   heading="Netus et malesuada fames ac turpis egestas"
   description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium."
   btns={[
@@ -31,7 +31,7 @@ import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 />
 
 <Section class="mt-20">
-<Markdown>
+<Prose>
 
 # Default hero
 
@@ -42,10 +42,10 @@ laboris nisi ut aliquip ex ea commodo consequat.
 ## How to use
 
 ```mdx
-import DefaultHero from "~/components/heroes/Default.astro";
+import HeroSimple from "~/components/blocks/HeroSimple.astro";
 import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 
-<DefaultHero
+<HeroSimple
   heading="Netus et malesuada fames ac turpis egestas"
   description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium."
   btns={[
@@ -114,10 +114,10 @@ The `btns` prop is an array of `btn` objects.
 
 ## More examples
 
-</Markdown>
+</Prose>
 </Section>
 
-<DefaultHero
+<HeroSimple
   heading="Netus et malesuada fames ac turpis egestas"
   description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium.
 "
@@ -127,7 +127,7 @@ The `btns` prop is an array of `btn` objects.
   image={{ src: PreviewImage, alt: "" }}
 />
 
-<DefaultHero
+<HeroSimple
   class="bg-neutral-200"
   heading="Netus et malesuada fames ac turpis egestas"
   description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium.
@@ -153,7 +153,7 @@ The `btns` prop is an array of `btn` objects.
 />
 
 <Section class="mb-4 md:mb-12">
-<Markdown>
+<Prose>
 
 ---
 
@@ -172,5 +172,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>

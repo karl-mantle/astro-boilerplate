@@ -4,7 +4,7 @@ import type { HTMLAttributes } from "astro/types";
 import { Picture } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { imagesConfig } from "~/site.config";
-import Date from "~/components/ui/Date.astro";
+import FormattedDate from "~/components/ui/FormattedDate.astro";
 
 interface Props extends HTMLAttributes<"li"> {
   date: Date;
@@ -39,7 +39,7 @@ const { date, description, heading, href, image, loading }: Props = Astro.props;
       <h3>
         {heading}
       </h3>
-      <Date date={date} />
+      <FormattedDate date={date} />
       <p>{description}</p>
     </div>
 

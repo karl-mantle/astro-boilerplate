@@ -3,9 +3,9 @@ import type { ImageMetadata } from "astro";
 import type { HTMLAttributes } from "astro/types";
 import { Picture } from "astro:assets";
 import { imagesConfig } from "~/site.config";
-import BtnGroup from "~/components/ui/buttons/Group.astro";
-import Vimeo from "~/components/media/videos/Vimeo.astro";
-import YouTube from "~/components/media/videos/YouTube.astro";
+import ButtonGroup from "~/components/ui/buttons/ButtonGroup.astro";
+import EmbedVimeo from "~/components/media/EmbedVimeo.astro";
+import EmbedYouTube from "~/components/media/EmbedYouTube.astro";
 
 interface Props extends HTMLAttributes<"header"> {
   btns?: {
@@ -56,7 +56,7 @@ const { btns, description, heading, image, layout, video, class: className }: Pr
         {description && <p>{description}</p>}
       </div>
 
-      {btns && btns.length > 0 && <BtnGroup btns={btns} />}
+      {btns && btns.length > 0 && <ButtonGroup btns={btns} />}
     </div>
 
     {
@@ -79,10 +79,10 @@ const { btns, description, heading, image, layout, video, class: className }: Pr
       video && (
         <>
           {video.player === "vimeo" && (
-            <Vimeo class="!max-w-none" url={video.src} params="dnt=1" data-bg-video />
+            <EmbedVimeo class="!max-w-none" url={video.src} params="dnt=1" data-bg-video />
           )}
           {video.player === "youtube" && (
-            <YouTube url={video.src} params="enablejsapi=1" loop={true} data-bg-video />
+            <EmbedYouTube url={video.src} params="enablejsapi=1" loop={true} data-bg-video />
           )}
         </>
       )

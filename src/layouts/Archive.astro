@@ -3,14 +3,14 @@ import type { Page } from "astro";
 import type { HTMLAttributes } from "astro/types";
 import type { CollectionEntry } from "astro:content";
 import { collectionsConfig } from "~/site.config";
-import Card from "~/components/collections/posts/Card.astro";
-import SimplePagination from "~/components/ui/pagination/Simple.astro";
+import PostCard from "~/components/collections/PostCard.astro";
+import Pagination from "~/components/ui/Pagination.astro";
 
 interface Props extends HTMLAttributes<"div"> {
   page: Page<CollectionEntry<"posts">>;
 }
 
-const { page, class: className }: Props = Astro.props;
+const { page, class: className } = Astro.props;
 ---
 
 <div class:list={["flex flex-col gap-4 md:gap-8", className]}>
@@ -20,7 +20,7 @@ const { page, class: className }: Props = Astro.props;
   >
     {
       page.data.map((post) => (
-        <Card
+        <PostCard
           date={post.data.pubDate}
           description={post.data.description}
           heading={post.data.title}
@@ -32,5 +32,5 @@ const { page, class: className }: Props = Astro.props;
     }
   </ol>
 
-  <SimplePagination page={page} aria-label="Posts archive pagination" />
+  <Pagination page={page} aria-label="Posts archive pagination" />
 </div>

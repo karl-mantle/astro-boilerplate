@@ -4,22 +4,22 @@ description: "Demo page for the Quote card component. See usage, examples, attri
 slug: "components/cards/quote"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
-import Carousel from "~/components/layout/wrappers/Carousel.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
+import CardsCarousel from "~/components/blocks/CardsCarousel.astro";
 
 <Section class="mt-20" columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 # Quote card
 
 A simple quote card with an optional attribution section. It can be centered with a prop and is intended for use in columns or with a carousel wrapper.
 
-</Markdown>
+</Prose>
 
-import QuoteCard from "~/components/cards/Quote.astro";
+import CardQuote from "~/components/cards/CardQuote.astro";
 
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -31,7 +31,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     },
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -43,7 +43,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     },
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -59,13 +59,13 @@ laboris nisi ut aliquip ex ea commodo consequat."
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ## How to use
 
 ```mdx
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 # Quote card
 
@@ -73,11 +73,11 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 
-import QuoteCard from "~/components/cards/Quote.astro";
+import CardQuote from "~/components/cards/CardQuote.astro";
 
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -89,7 +89,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     },
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -101,7 +101,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     },
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -150,21 +150,21 @@ laboris nisi ut aliquip ex ea commodo consequat."
 - `center` — boolean
   _(optional)_ Aligns card text center, default is `false`.
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section columns={2}>
-<Markdown class="md:col-span-2">
+<Prose class="md:col-span-2">
 
 ## Examples
 
 ### 2 Columns
 
-</Markdown>
+</Prose>
 
 import Avatar from "~/assets/jpg/dylann-hendricks-67c1geZr1eE-unsplash.jpg";
 
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -175,7 +175,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
       alt: "Example alt text",
     }}}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -189,32 +189,32 @@ laboris nisi ut aliquip ex ea commodo consequat."
 </Section>
 
 <Section columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 ### 3 Columns
 
-</Markdown>
-<QuoteCard 
+</Prose>
+<CardQuote 
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
 />
-<QuoteCard 
+<CardQuote 
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
 />
-<QuoteCard 
+<CardQuote 
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
 />
 </Section>
 
 <Section columns={4}>
-<Markdown class="md:col-span-4">
+<Prose class="md:col-span-4">
 
 ### 4 Columns
 
-</Markdown>
-<QuoteCard
+</Prose>
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -222,7 +222,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -230,7 +230,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -238,7 +238,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -249,13 +249,13 @@ laboris nisi ut aliquip ex ea commodo consequat."
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ### 3 Column Carousel
 
-</Markdown>
-<Carousel columns={3}>
-<QuoteCard
+</Prose>
+<CardsCarousel columns={3}>
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -263,7 +263,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -271,7 +271,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -279,7 +279,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -287,7 +287,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -295,17 +295,17 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-</Carousel>
+</CardsCarousel>
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ### 4 Column Carousel
 
-</Markdown>
-<Carousel columns={4}>
-<QuoteCard
+</Prose>
+<CardsCarousel columns={4}>
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -313,7 +313,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -321,7 +321,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -329,7 +329,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -337,7 +337,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -345,7 +345,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -353,7 +353,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-<QuoteCard
+<CardQuote
   quote="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
   attribution={{
@@ -361,11 +361,11 @@ laboris nisi ut aliquip ex ea commodo consequat."
     description: "Tempor incididunt ut labore"
   }}
 />
-</Carousel>
+</CardsCarousel>
 </Section>
 
 <Section class="mb-4 md:mb-12" columns={1}>
-<Markdown>
+<Prose>
 
 ---
 
@@ -384,5 +384,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>

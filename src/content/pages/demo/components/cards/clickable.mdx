@@ -4,23 +4,23 @@ description: "Demo page for the Clickable card component. See usage, examples, a
 slug: "components/cards/clickable"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
-import Carousel from "~/components/layout/wrappers/Carousel.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
+import CardsCarousel from "~/components/blocks/CardsCarousel.astro";
 import PreviewImage from "~/assets/jpg/mick-nsenga-50XwniKxiXI-unsplash.jpg";
 
 <Section class="mt-20" columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 # Clickable card
 
 A clickable content card with a heading and optional description or image. It can be centered with a prop and is intended for use in columns or with a carousel wrapper.
 
-</Markdown>
+</Prose>
 
-import ClickableCard from "~/components/cards/Clickable.astro";
+import CardClickable from "~/components/cards/CardClickable.astro";
 
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -31,7 +31,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -42,7 +42,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -57,23 +57,23 @@ laboris nisi ut aliquip ex ea commodo consequat."
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ## How to use
 
 ```mdx
 <Section class="mt-20" columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 # Clickable card
 
 A default content card with a heading and optional description. It can be centered with a prop and is intended for use in columns or with a carousel wrapper.
 
-</Markdown>
+</Prose>
 
-import ClickableCard from "~/components/cards/Default.astro";
+import CardClickable from "~/components/cards/CardClickable.astro";
 
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -84,7 +84,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -95,7 +95,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -143,18 +143,18 @@ laboris nisi ut aliquip ex ea commodo consequat."
 - `direction` — "row" \| "column"  
   _(optional)_ Displays component's elements in a row or column, default is `column`.
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section columns={2}>
-<Markdown class="md:col-span-2">
+<Prose class="md:col-span-2">
 
 ## More examples
 
 ### 2 Columns
 
-</Markdown>
-<ClickableCard 
+</Prose>
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -164,7 +164,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard 
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -177,12 +177,12 @@ laboris nisi ut aliquip ex ea commodo consequat."
 </Section>
 
 <Section columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 ### 3 Columns
 
-</Markdown>
-<ClickableCard
+</Prose>
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -193,7 +193,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -204,7 +204,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -218,12 +218,12 @@ laboris nisi ut aliquip ex ea commodo consequat."
 </Section>
 
 <Section columns={4}>
-<Markdown class="md:col-span-4">
+<Prose class="md:col-span-4">
 
 ### 4 Columns
 
-</Markdown>
-<ClickableCard 
+</Prose>
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -233,7 +233,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard 
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -243,7 +243,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard 
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -253,7 +253,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard 
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -266,13 +266,13 @@ laboris nisi ut aliquip ex ea commodo consequat."
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ### 2 Column Carousel
 
-</Markdown>
-<Carousel columns={2}>
-<ClickableCard
+</Prose>
+<CardsCarousel columns={2}>
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -286,7 +286,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     direction: "row",
   }}
 />
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -300,7 +300,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     direction: "row",
   }}
 />
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -314,7 +314,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     direction: "row",
   }}
 />
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -328,7 +328,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     direction: "row",
   }}
 />
-<ClickableCard
+<CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -342,17 +342,17 @@ laboris nisi ut aliquip ex ea commodo consequat."
     direction: "row",
   }}
 />
-</Carousel>
+</CardsCarousel>
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ### 3 Column Carousel
 
-</Markdown>
-<Carousel columns={3}>
-<ClickableCard 
+</Prose>
+<CardsCarousel columns={3}>
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -362,7 +362,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard 
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -372,7 +372,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard 
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -382,7 +382,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard 
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -392,7 +392,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-<ClickableCard 
+<CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
@@ -402,11 +402,11 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-</Carousel>
+</CardsCarousel>
 </Section>
 
 <Section class="mb-4 md:mb-12" columns={1}>
-<Markdown>
+<Prose>
 
 ---
 
@@ -425,5 +425,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>

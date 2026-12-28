@@ -2,8 +2,8 @@
 import type { HTMLAttributes } from "astro/types";
 import { collectionsConfig } from "~/site.config";
 import slugify from "slugify";
-import TextBtn from "~/components/ui/buttons/TextBtn.astro";
-import Date from "~/components/ui/Date.astro";
+import ButtonText from "~/components/ui/buttons/ButtonText.astro";
+import FormattedDate from "~/components/ui/FormattedDate.astro";
 
 interface Props extends HTMLAttributes<"li"> {
   category: string;
@@ -21,9 +21,9 @@ const { category, date, description, heading, href }: Props = Astro.props;
     <h3>{heading}</h3>
 
     <div class="flex items-baseline gap-1 text-sm font-medium">
-      <Date date={date} />
+      <FormattedDate date={date} />
       <span>|</span>
-      <TextBtn
+      <ButtonText
         href={`${import.meta.env.BASE_URL}${collectionsConfig.permalink_posts_category}${slugify(category, { lower: true })}`}
         label={category}
       />
@@ -31,7 +31,7 @@ const { category, date, description, heading, href }: Props = Astro.props;
 
     <p>{description}</p>
 
-    <TextBtn
+    <ButtonText
       class="mt-2 -ml-1 font-semibold"
       href={href}
       icon="material-symbols:arrow-right-alt"

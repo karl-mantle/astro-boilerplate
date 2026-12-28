@@ -4,10 +4,10 @@ description: "Demo page for the Image card component. See usage, examples, attri
 slug: "components/cards/image"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
-import Carousel from "~/components/layout/wrappers/Carousel.astro";
-import Marquee from "~/components/layout/wrappers/Marquee.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
+import CardsCarousel from "~/components/blocks/CardsCarousel.astro";
+import Marquee from "~/components/blocks/Marquee.astro";
 
 import Image1 from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 import Image2 from "~/assets/jpg/dylann-hendricks-67c1geZr1eE-unsplash.jpg";
@@ -15,42 +15,42 @@ import Image3 from "~/assets/jpg/hayden-walker-ihiEd-_4TNY-unsplash.jpg";
 import Image4 from "~/assets/jpg/mick-nsenga-50XwniKxiXI-unsplash.jpg";
 
 <Section class="mt-20" columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 # Image card
 
 A default content card with a heading and optional description, image and buttons. It can be centered with a prop and is intended for use in columns or with a carousel wrapper.
 
-</Markdown>
+</Prose>
 
-import ImageCard from "~/components/cards/Image.astro";
+import CardImage from "~/components/cards/CardImage.astro";
 
-<ImageCard image={{ src: Image2, alt: "" }} />
-<ImageCard image={{ src: Image3, alt: "" }} />
-<ImageCard image={{ src: Image4, alt: "" }} />
+<CardImage image={{ src: Image2, alt: "" }} />
+<CardImage image={{ src: Image3, alt: "" }} />
+<CardImage image={{ src: Image4, alt: "" }} />
 
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ## How to use
 
 ```mdx
 <Section class="mt-4 md:mt-12" columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 # Default card
 
 A default content card with a heading and optional description. It can be centered with a prop and is intended for use in columns or with a carousel wrapper.
 
-</Markdown>
+</Prose>
 
-import ImageCard from "~/components/cards/Image.astro";
+import CardImage from "~/components/cards/CardImage.astro";
 
-<ImageCard image={{ src: Image2, alt: "" }} />
-<ImageCard image={{ src: Image3, alt: "" }} />
-<ImageCard image={{ src: Image4, alt: "" }} />
+<CardImage image={{ src: Image2, alt: "" }} />
+<CardImage image={{ src: Image3, alt: "" }} />
+<CardImage image={{ src: Image4, alt: "" }} />
 
 </Section>
 ```
@@ -78,99 +78,99 @@ import ImageCard from "~/components/cards/Image.astro";
 - `objectFit` — "cover" \| "contain"  
   _(optional)_ Set the object-fit CSS property for the image. Default is `cover`.
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section columns={2}>
-<Markdown class="md:col-span-2">
+<Prose class="md:col-span-2">
 
 ## More examples
 
 ### 2 Columns
 
-</Markdown>
-<ImageCard image={{ src: Image1, alt: "" }} />
-<ImageCard image={{ src: Image4, alt: "" }} />
+</Prose>
+<CardImage image={{ src: Image1, alt: "" }} />
+<CardImage image={{ src: Image4, alt: "" }} />
 </Section>
 
 <Section columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 ### 3 Columns
 
-</Markdown>
-<ImageCard image={{ src: Image1, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }} />
-<ImageCard image={{ src: Image2, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
-<ImageCard image={{ src: Image3, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
+</Prose>
+<CardImage image={{ src: Image1, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }} />
+<CardImage image={{ src: Image2, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
+<CardImage image={{ src: Image3, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
 </Section>
 
 <Section columns={4}>
-<Markdown class="md:col-span-4">
+<Prose class="md:col-span-4">
 
 ### 4 Columns
 
-</Markdown>
-<ImageCard image={{ src: Image1, alt: "" }} />
-<ImageCard image={{ src: Image2, alt: "" }} />
-<ImageCard image={{ src: Image3, alt: "" }} />
-<ImageCard image={{ src: Image4, alt: "" }} />
+</Prose>
+<CardImage image={{ src: Image1, alt: "" }} />
+<CardImage image={{ src: Image2, alt: "" }} />
+<CardImage image={{ src: Image3, alt: "" }} />
+<CardImage image={{ src: Image4, alt: "" }} />
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ### 3 Column Carousel
 
-</Markdown>
-<Carousel columns={3}>
-<ImageCard image={{ src: Image1, alt: "" }} />
-<ImageCard image={{ src: Image2, alt: "" }} />
-<ImageCard image={{ src: Image3, alt: "" }} />
-<ImageCard image={{ src: Image4, alt: "" }} />
-</Carousel>
+</Prose>
+<CardsCarousel columns={3}>
+<CardImage image={{ src: Image1, alt: "" }} />
+<CardImage image={{ src: Image2, alt: "" }} />
+<CardImage image={{ src: Image3, alt: "" }} />
+<CardImage image={{ src: Image4, alt: "" }} />
+</CardsCarousel>
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ### 4 Column Carousel
 
-</Markdown>
-<Carousel columns={4}>
-<ImageCard image={{ src: Image1, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
-<ImageCard image={{ src: Image2, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
-<ImageCard image={{ src: Image3, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
-<ImageCard image={{ src: Image4, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
-<ImageCard image={{ src: Image1, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
-<ImageCard image={{ src: Image2, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
-<ImageCard image={{ src: Image3, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
-<ImageCard image={{ src: Image4, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
-</Carousel>
+</Prose>
+<CardsCarousel columns={4}>
+<CardImage image={{ src: Image1, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
+<CardImage image={{ src: Image2, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
+<CardImage image={{ src: Image3, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
+<CardImage image={{ src: Image4, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
+<CardImage image={{ src: Image1, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
+<CardImage image={{ src: Image2, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
+<CardImage image={{ src: Image3, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
+<CardImage image={{ src: Image4, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
+</CardsCarousel>
 </Section>
 
 import Logo1 from "~/assets/jpg/hayden-walker-ihiEd-_4TNY-unsplash.jpg";
 import logo2 from "~/assets/jpg/mick-nsenga-50XwniKxiXI-unsplash.jpg";
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ### 5 Column Marquee
 
-</Markdown>
+</Prose>
 <Marquee columns={5} speed={30}>
-<ImageCard image={{ src: Image1, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
-<ImageCard image={{ src: Image2, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
-<ImageCard image={{ src: Image3, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
-<ImageCard image={{ src: Image4, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
-<ImageCard image={{ src: Image1, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
-<ImageCard image={{ src: Image2, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
-<ImageCard image={{ src: Image3, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
-<ImageCard image={{ src: Image4, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
+<CardImage image={{ src: Image1, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
+<CardImage image={{ src: Image2, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
+<CardImage image={{ src: Image3, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
+<CardImage image={{ src: Image4, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
+<CardImage image={{ src: Image1, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
+<CardImage image={{ src: Image2, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
+<CardImage image={{ src: Image3, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
+<CardImage image={{ src: Image4, alt: "" }} layout={{ aspect: "video", objectFit: "contain" }}/>
 </Marquee>
 </Section>
 
 <Section class="mb-4 md:mb-12" columns={1}>
-<Markdown>
+<Prose>
 
 ---
 
@@ -189,5 +189,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>

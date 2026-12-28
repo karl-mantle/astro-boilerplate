@@ -4,22 +4,22 @@ description: "Demo page for the Feature card component. See usage, examples, att
 slug: "components/cards/feature"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
-import Carousel from "~/components/layout/wrappers/Carousel.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
+import CardsCarousel from "~/components/blocks/CardsCarousel.astro";
 
 <Section class="mt-20" columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 # Feature card
 
 A simple feature card with an icon, heading and optional description. It can be centered with a prop and is intended for use in columns or with a carousel wrapper.
 
-</Markdown>
+</Prose>
 
-import FeatureCard from "~/components/cards/Feature.astro";
+import CardFeature from "~/components/cards/CardFeature.astro";
 
-<FeatureCard
+<CardFeature
   heading="Sed do eiusmod tempo"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
@@ -31,7 +31,7 @@ laboris."
     center: true,
   }}
 />
-<FeatureCard
+<CardFeature
   heading="Sed do eiusmod tempo"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
@@ -43,7 +43,7 @@ laboris."
     center: true,
   }}
 />
-<FeatureCard
+<CardFeature
   heading="Sed do eiusmod tempo"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
@@ -59,23 +59,23 @@ laboris."
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ## How to use
 
 ```mdx
 <Section class="mt-4 md:mt-12" columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 # Feature card
 
 A simple feature card with a heading and optional description. It can be centered with a prop and is intended for use in columns or with a carousel wrapper.
 
-</Markdown>
+</Prose>
 
-import FeatureCard from "~/components/cards/Feature.astro";
+import CardFeature from "~/components/cards/CardFeature.astro";
 
-<FeatureCard
+<CardFeature
   heading="Sed do eiusmod tempo"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
@@ -87,7 +87,7 @@ laboris."
     center: true,
   }}
 />
-<FeatureCard
+<CardFeature
   heading="Sed do eiusmod tempo"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
@@ -99,7 +99,7 @@ laboris."
     center: true,
   }}
 />
-<FeatureCard
+<CardFeature
   heading="Sed do eiusmod tempo"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
@@ -146,18 +146,18 @@ laboris."
 - [Iconify documentation](https://iconify.design/docs/)
 - [Material Symbols icons reference](https://icon-sets.iconify.design/material-symbols/)
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section columns={2}>
-<Markdown class="md:col-span-2">
+<Prose class="md:col-span-2">
 
 ## Examples
 
 ### 2 Columns
 
-</Markdown>
-<FeatureCard
+</Prose>
+<CardFeature
   layout={{
     direction: "row"
   }}
@@ -169,7 +169,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   layout={{
     direction: "row"
   }}
@@ -184,12 +184,12 @@ laboris."
 </Section>
 
 <Section columns={3}>
-<Markdown class="md:col-span-3">
+<Prose class="md:col-span-3">
 
 ### 3 Columns
 
-</Markdown>
-<FeatureCard
+</Prose>
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -198,7 +198,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -207,7 +207,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -219,12 +219,12 @@ laboris."
 </Section>
 
 <Section columns={4}>
-<Markdown class="md:col-span-4">
+<Prose class="md:col-span-4">
 
 ### 4 Columns
 
-</Markdown>
-<FeatureCard
+</Prose>
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -233,7 +233,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -242,7 +242,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -251,7 +251,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -263,13 +263,13 @@ laboris."
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ### 3 Column Carousel
 
-</Markdown>
-<Carousel columns={3}>
-<FeatureCard
+</Prose>
+<CardsCarousel columns={3}>
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -278,7 +278,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -287,7 +287,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -296,7 +296,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -305,7 +305,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -314,17 +314,17 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-</Carousel>
+</CardsCarousel>
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ### 4 Column Carousel
 
-</Markdown>
-<Carousel columns={4}>
-<FeatureCard
+</Prose>
+<CardsCarousel columns={4}>
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -333,7 +333,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -342,7 +342,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -351,7 +351,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -360,7 +360,7 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-<FeatureCard
+<CardFeature
   icon={{
     name: "material-symbols:rocket-launch-outline",
     size: 32
@@ -369,11 +369,11 @@ laboris."
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris."
 />
-</Carousel>
+</CardsCarousel>
 </Section>
 
 <Section class="mb-4 md:mb-12" columns={1}>
-<Markdown>
+<Prose>
 
 ---
 
@@ -392,5 +392,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>

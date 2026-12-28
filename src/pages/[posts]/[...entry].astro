@@ -2,13 +2,13 @@
 import { type CollectionEntry, render } from "astro:content";
 import { getPosts } from "~/lib/collections/posts";
 import { collectionsConfig } from "~/site.config";
-import HTML from "~/components/layout/base/HTML.astro";
-import Hero from "~/components/collections/posts/Hero.astro";
-import RelatedPosts from "~/components/collections/posts/RelatedPosts.astro";
+import Base from "~/layouts/Base.astro";
+import PostHero from "~/components/collections/PostHero.astro";
+import RelatedPosts from "~/components/collections/RelatedPosts.astro";
 import ShareLinks from "~/components/ui/ShareLinks.astro";
 import TableOfContents from "~/components/ui/toc/TableOfContents.astro";
-import DetailsBox from "~/components/collections/posts/DetailsBox.astro";
-import PostNavigation from "~/components/collections/posts/PostNavigation.astro";
+import PostDetails from "~/components/collections/PostDetails.astro";
+import PostNavigation from "~/components/collections/PostNavigation.astro";
 
 type Props = {
   entry: CollectionEntry<"posts">;
@@ -33,11 +33,11 @@ const { entry, prevEntry, nextEntry } = Astro.props;
 const { Content, headings } = await render(entry);
 ---
 
-<HTML collection="posts" entry={entry} tableOfContents={headings} type="article">
+<Base collection="posts" entry={entry} tableOfContents={headings} type="article">
   <TableOfContents headings={headings} />
 
   <article class="mt-20 mb-4 grid grid-cols-1 gap-4">
-    <Hero
+    <PostHero
       authorId={entry.data.author ?? "default"}
       category={entry.data.category}
       date={entry.data.pubDate}
@@ -64,11 +64,11 @@ const { Content, headings } = await render(entry);
   </article>
 
   {/* post meta */}
-  <DetailsBox entry={entry} />
+  <PostDetails entry={entry} />
 
   {/* related posts */}
   <section class="mb-4 flex flex-col gap-4 md:mb-12">
     <h2>Related posts</h2>
     <RelatedPosts category={entry.data.category} max={3} variant="image" class="!p-0" />
   </section>
-</HTML>
+</Base>

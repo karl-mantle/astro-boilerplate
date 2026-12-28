@@ -1,6 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
-import TextBtn from "~/components/ui/buttons/TextBtn.astro";
+import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 
 interface Props extends HTMLAttributes<"section"> {
   columns?: number;
@@ -33,12 +33,7 @@ const { btns, columns = 5, heading, class: className }: Props = Astro.props;
       {
         btns.map((btn) => (
           <li class="place-self-start">
-            <TextBtn
-              href={btn.href}
-              label={btn.label}
-              icon={btn.icon}
-              iconSize={24}
-            />
+            <ButtonText href={btn.href} label={btn.label} icon={btn.icon} iconSize={24} />
           </li>
         ))
       }

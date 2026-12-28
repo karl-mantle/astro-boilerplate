@@ -1,5 +1,5 @@
 ---
-import TextBtn from "~/components/ui/buttons/TextBtn.astro";
+import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 
 const iconSize = 21;
 const { page, class: className, ...rest } = Astro.props;
@@ -10,7 +10,7 @@ const { page, class: className, ...rest } = Astro.props;
     <li class="flex w-1/4 justify-end">
       {
         page.url.prev ? (
-          <TextBtn
+          <ButtonText
             href={page.url.prev}
             label="Previous"
             icon="material-symbols:arrow-left-alt"
@@ -19,7 +19,7 @@ const { page, class: className, ...rest } = Astro.props;
             aria-label={`Go to previous page, page ${page.currentPage - 1}`}
           />
         ) : (
-          <TextBtn
+          <ButtonText
             disabled={true}
             label="Previous"
             icon="material-symbols:arrow-left-alt"
@@ -40,7 +40,7 @@ const { page, class: className, ...rest } = Astro.props;
     <li class="flex w-1/4 justify-end">
       {
         page.url.next ? (
-          <TextBtn
+          <ButtonText
             href={page.url.next}
             label="Next"
             icon="material-symbols:arrow-right-alt"
@@ -48,7 +48,7 @@ const { page, class: className, ...rest } = Astro.props;
             aria-label={`Go to next page, page ${page.currentPage + 1}`}
           />
         ) : (
-          <TextBtn
+          <ButtonText
             disabled={true}
             label="Next"
             icon="material-symbols:arrow-right-alt"

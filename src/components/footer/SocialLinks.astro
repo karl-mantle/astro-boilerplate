@@ -1,6 +1,6 @@
 ---
 import { socialLinks } from "~/site.config";
-import IconBtn from "~/components/ui/buttons/IconBtn.astro";
+import ButtonIcon from "~/components/ui/buttons/ButtonIcon.astro";
 
 const { class: className } = Astro.props;
 ---
@@ -11,7 +11,7 @@ const { class: className } = Astro.props;
       .filter((link) => link.show)
       .map((link) => (
         <li class="flex">
-          <IconBtn
+          <ButtonIcon
             icon={link.icon}
             iconSize={21}
             href={link.href}

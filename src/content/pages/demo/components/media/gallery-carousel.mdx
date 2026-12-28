@@ -4,19 +4,19 @@ description: "Demo page for the Gallery Carousel component. See usage, examples,
 slug: "components/media/gallery-carousel"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
 
 <Section class="mt-20" columns={1}>
-<Markdown>
+<Prose>
 
 # Gallery Carousel
 
 Responsive and touch-friendly image carousel using [`swiper.js`](https://swiperjs.com/). Accepts an array of image objects.
 
-</Markdown>
+</Prose>
 
-import GalleryCarousel from "~/components/media/images/GalleryCarousel.astro";
+import GalleryCarousel from "~/components/media/GalleryCarousel.astro";
 import Image1 from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 import Image2 from "~/assets/jpg/dylann-hendricks-67c1geZr1eE-unsplash.jpg";
 import Image3 from "~/assets/jpg/hayden-walker-ihiEd-_4TNY-unsplash.jpg";
@@ -34,13 +34,13 @@ import Image4 from "~/assets/jpg/mick-nsenga-50XwniKxiXI-unsplash.jpg";
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ## How to use
 
 ```mdx
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 # NAME
 
@@ -48,9 +48,9 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 
-import GalleryCarousel from "~/components/mdx/integrations/swiper/GalleryCarousel.astro";
+import GalleryCarousel from "~/components/media/GalleryCarousel.astro";
 import Image1 from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 import Image2 from "~/assets/jpg/dylann-hendricks-67c1geZr1eE-unsplash.jpg";
 import Image3 from "~/assets/jpg/hayden-walker-ihiEd-_4TNY-unsplash.jpg";
@@ -90,11 +90,11 @@ The `images` prop is an array of `image` objects.
 - [Swiper Documentation](https://swiperjs.com/swiper-api)
 - [Unsplash](https://unsplash.com/) for free stock images and art
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section class="mb-4 md:mb-12" columns={1}>
-<Markdown>
+<Prose>
 
 ---
 
@@ -113,5 +113,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>

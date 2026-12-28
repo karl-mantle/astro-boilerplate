@@ -4,12 +4,12 @@ description: "Demo page for the Features banner component. See usage, examples, 
 slug: "components/banners/features"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
-import FeaturesBanner from "~/components/banners/Features.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
+import ListFeatures from "~/components/blocks/ListFeatures.astro";
 
 <Section class="mt-20">
-<Markdown>
+<Prose>
 
 # Features banner
 
@@ -17,10 +17,10 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 </Section>
 
-<FeaturesBanner
+<ListFeatures
   heading="Lorem ipsum dolor sit amet, consectetur!"
   features={[
     {
@@ -47,13 +47,13 @@ laboris nisi ut aliquip ex ea commodo consequat.
 />
 
 <Section>
-<Markdown>
+<Prose>
 
 ## How to use
 
 ```mdx
 <Section>
-<Markdown>
+<Prose>
 
 # Features banner
 
@@ -61,12 +61,12 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 </Section>
 
-import FeaturesBanner from "~/components/banners/Features.astro";
+import ListFeatures from "~/components/blocks/ListFeatures.astro";
 
-<FeaturesBanner
+<ListFeatures
   heading="Lorem ipsum dolor sit amet, consectetur!"
   features={[
     {
@@ -118,18 +118,18 @@ The `features` prop is an array of `feature` objects.
 
 - [Material Symbols icons reference](https://icon-sets.iconify.design/material-symbols/)
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section>
-<Markdown>
+<Prose>
 
 ## More examples
 
-</Markdown>
+</Prose>
 </Section>
 
-<FeaturesBanner
+<ListFeatures
   columns={2}
   class="bg-base-200 dark:bg-base-800 mb-4 md:mb-8"
   heading="Lorem ipsum dolor sit amet, consectetur adipiscing elit"
@@ -172,7 +172,7 @@ The `features` prop is an array of `feature` objects.
   ]}
 />
 
-<FeaturesBanner
+<ListFeatures
   columns={4}
   class="mb-4 md:mb-8"
   heading="Ut enim ad minim veniam"
@@ -212,7 +212,7 @@ The `features` prop is an array of `feature` objects.
   ]}
 />
 
-<FeaturesBanner
+<ListFeatures
   class="mb-4 md:mb-8"
   heading="Our latest quarterly report is available now"
   features={[
@@ -244,7 +244,7 @@ The `features` prop is an array of `feature` objects.
 />
 
 <Section class="mb-4 md:mb-12">
-<Markdown>
+<Prose>
 
 ---
 
@@ -263,5 +263,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>

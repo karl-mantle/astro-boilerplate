@@ -4,12 +4,12 @@ description: "Demo page for miscellaneous UI components. See usage, examples, at
 slug: "components/ui"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
 
 <Section class="mt-20" columns={1}>
 
-<Markdown>
+<Prose>
 
 # UI Components
 
@@ -17,11 +17,11 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ## Button Group Component
 
@@ -31,11 +31,11 @@ laboris nisi ut aliquip ex ea commodo consequat.
 
 ### Button Group example
 
-</Markdown>
+</Prose>
 
-import BtnGroup from "~/components/ui/buttons/Group.astro";
+import ButtonGroup from "~/components/ui/buttons/ButtonGroup.astro";
 
-<BtnGroup
+<ButtonGroup
   btns={[
     {
       href: "#primary-btn",
@@ -63,10 +63,10 @@ import BtnGroup from "~/components/ui/buttons/Group.astro";
   ]}
 />
 
-<Markdown>
+<Prose>
 ```mdx
 
-<Markdown>
+<Prose>
 
 ## Button Group component
 
@@ -76,11 +76,11 @@ laboris nisi ut aliquip ex ea commodo consequat.
 
 ### Button Group example
 
-</Markdown>
+</Prose>
 
-import BtnGroup from "~/components/ui/buttons/Group.astro";
+import ButtonGroup from "~/components/ui/buttons/ButtonGroup.astro";
 
-<BtnGroup
+<ButtonGroup
   btns={[
     {
       href: "#primary-btn",
@@ -122,11 +122,11 @@ import BtnGroup from "~/components/ui/buttons/Group.astro";
 - `iconReverse` — boolean  
   _(optional)_ If `true`, places the icon after the label instead of before. Default is `false`.
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ## Mini Profile Component
 
@@ -136,7 +136,7 @@ laboris nisi ut aliquip ex ea commodo consequat.
 
 ### Mini Profile example
 
-</Markdown>
+</Prose>
 
 import MiniProfile from "~/components/ui/MiniProfile.astro";
 import ProfilePicture from "~/assets/jpg/hayden-walker-ihiEd-_4TNY-unsplash.jpg";
@@ -150,9 +150,9 @@ import ProfilePicture from "~/assets/jpg/hayden-walker-ihiEd-_4TNY-unsplash.jpg"
   }}
 />
 
-<Markdown>
+<Prose>
 ```mdx
-<Markdown>
+<Prose>
 
 ## Mini Profile Component
 
@@ -162,7 +162,7 @@ laboris nisi ut aliquip ex ea commodo consequat.
 
 ### Mini Profile example
 
-</Markdown>
+</Prose>
 
 import MiniProfile from "~/components/ui/MiniProfile.astro";
 import ProfilePicture from "~/assets/jpg/hayden-walker-ihiEd-_4TNY-unsplash.jpg";
@@ -189,11 +189,11 @@ import ProfilePicture from "~/assets/jpg/hayden-walker-ihiEd-_4TNY-unsplash.jpg"
   - `alt` — string  
     _(optional)_ Alt text for the image, defaults to empty string `""`.
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section columns={1}>
-<Markdown>
+<Prose>
 
 ## Share Links component
 
@@ -203,15 +203,15 @@ laboris nisi ut aliquip ex ea commodo consequat.
 
 ### Share Links example
 
-</Markdown>
+</Prose>
 
 import ShareLinks from "~/components/ui/ShareLinks.astro";
 
 <ShareLinks url="https://example.com" title="Example Page" description="Share this page:" />
 
-<Markdown>
+<Prose>
 ```mdx
-<Markdown>
+<Prose>
 
 ## Share Links Component
 
@@ -221,7 +221,7 @@ laboris nisi ut aliquip ex ea commodo consequat.
 
 ### Share Links example
 
-</Markdown>
+</Prose>
 
 import ShareLinks from "~/components/ui/ShareLinks.astro";
 
@@ -239,11 +239,11 @@ import ShareLinks from "~/components/ui/ShareLinks.astro";
 - `display` - array of strings  
   _(optional)_ An array of social platforms to display. Defaults are: `["email", "facebook", "linkedin", "whatsapp"]`.
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section class="mb-4 md:mb-12" columns={1}>
-<Markdown>
+<Prose>
 
 ## Tag Cloud component
 
@@ -253,15 +253,15 @@ laboris nisi ut aliquip ex ea commodo consequat.
 
 ### Tag Cloud example
 
-</Markdown>
+</Prose>
 
-import TagCloud from "~/components/collections/generic/TagCloud.astro";
+import TagsCloud from "~/components/collections/TagsCloud.astro";
 
-<TagCloud class="max-w-72" contentCollection="posts" />
+<TagsCloud class="max-w-72" contentCollection="posts" />
 
-<Markdown>
+<Prose>
 ```mdx
-<Markdown>
+<Prose>
 
 ## Tag Cloud Component
 
@@ -269,11 +269,11 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 
-import TagCloud from "~/components/collections/generic/TagCloud.astro";
+import TagsCloud from "~/components/collections/TagsCloud.astro";
 
-<TagCloud class="max-w-72" contentCollection="posts" />
+<TagsCloud class="max-w-72" contentCollection="posts" />
 ```
 
 ### Tag Cloud props
@@ -283,12 +283,12 @@ import TagCloud from "~/components/collections/generic/TagCloud.astro";
 - `class` — string  
   _(optional)_ Additional classes to apply to the Tag Cloud container.
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section class="mt-20" columns={1}>
 
-<Markdown>
+<Prose>
 
 ## JS Buttons
 
@@ -301,17 +301,17 @@ laboris nisi ut aliquip ex ea commodo consequat.
 Opens the native share dialog on supported browsers. You can set the title and description.
 Use `{frontmatter.title}` and `{frontmatter.description}` to pull in the current page's title and description if using MDX.
 
-import NativeShare from "~/components/ui/buttons/NativeShare.astro";
+import ButtonShare from "~/components/ui/buttons/ButtonShare.astro";
 
-<NativeShare title={frontmatter.title} description={frontmatter.description} />
+<ButtonShare title={frontmatter.title} description={frontmatter.description} />
 
-<NativeShare title={frontmatter.title} description={frontmatter.description} label="Share" />
+<ButtonShare title={frontmatter.title} description={frontmatter.description} label="Share" />
 
 ```
 
-import NativeShare from "~/components/ui/buttons/NativeShare.astro";
+import ButtonShare from "~/components/ui/buttons/ButtonShare.astro";
 
-<NativeShare title={frontmatter.title} description={frontmatter.description} label="Share" />
+<ButtonShare title={frontmatter.title} description={frontmatter.description} label="Share" />
 ```
 
 ### Click to Copy button
@@ -322,17 +322,17 @@ Leave the text prop blank to use the current page URL by default, or pass in any
 You can also set the button label and success label that appears after clicking.
 Leave them blank to use as an icon only.
 
-import ClickToCopy from "~/components/ui/buttons/ClickToCopy.astro";
+import ButtonCopy from "~/components/ui/buttons/ButtonCopy.astro";
 
-<ClickToCopy text="https://example.com" label="Copy URL" labelSuccess="URL copied to clipboard!" />
+<ButtonCopy text="https://example.com" label="Copy URL" labelSuccess="URL copied to clipboard!" />
 
-<ClickToCopy />
+<ButtonCopy />
 
 ```
-import ClickToCopy from "~/components/ui/buttons/ClickToCopy.astro";
+import ButtonCopy from "~/components/ui/buttons/ButtonCopy.astro";
 
-<ClickToCopy text="https://example.com" label="Copy URL" labelSuccess="URL copied to clipboard!" />
+<ButtonCopy text="https://example.com" label="Copy URL" labelSuccess="URL copied to clipboard!" />
 ```
 
-</Markdown>
+</Prose>
 </Section>

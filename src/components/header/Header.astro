@@ -1,10 +1,10 @@
 ---
 import { Image } from "astro:assets";
 import { generalConfig } from "~/site.config";
-import Navigation3Levels from "~/components/layout/header/navigation/Navigation3Levels.astro";
-import NavigationBtn from "~/components/layout/header/buttons/Navigation.astro";
-import SearchBtn from "~/components/layout/header/buttons/Search.astro";
-import ThemeBtn from "~/components/layout/header/buttons/Theme.astro";
+import HeaderNav3Levels from "~/components/header/HeaderNav3Levels.astro";
+import NavToggle from "~/components/header/NavToggle.astro";
+import SearchToggle from "~/components/header/SearchToggle.astro";
+import ThemeToggle from "~/components/header/ThemeToggle.astro";
 import SiteLogo from "~/assets/svg/logo-1-1.svg";
 ---
 
@@ -22,12 +22,12 @@ import SiteLogo from "~/assets/svg/logo-1-1.svg";
       >
     </a>
 
-    <Navigation3Levels />
+    <HeaderNav3Levels />
 
     <ul class="flex gap-2" aria-label="Site controls">
-      <SearchBtn />
-      <ThemeBtn />
-      <NavigationBtn />
+      <SearchToggle />
+      <ThemeToggle />
+      <NavToggle />
     </ul>
   </div>
 </header>

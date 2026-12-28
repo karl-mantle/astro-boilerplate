@@ -1,7 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { Icon } from "astro-icon/components";
-import BtnGroup from "~/components/ui/buttons/Group.astro";
+import ButtonGroup from "~/components/ui/buttons/ButtonGroup.astro";
 
 interface Props extends HTMLAttributes<"section"> {
   btns?: {
@@ -37,6 +37,6 @@ const { btns = [], description, heading, icon, class: className }: Props = Astro
       </div>
     </div>
 
-    {btns.length > 0 && <BtnGroup btns={btns} />}
+    {btns.length > 0 && <ButtonGroup btns={btns} />}
   </div>
 </section>

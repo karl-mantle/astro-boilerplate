@@ -4,7 +4,7 @@ import type { HTMLAttributes } from "astro/types";
 import { Picture } from "astro:assets";
 import { Icon } from "astro-icon/components";
 import { imagesConfig } from "~/site.config";
-import Date from "~/components/ui/Date.astro";
+import FormattedDate from "~/components/ui/FormattedDate.astro";
 
 interface Props extends HTMLAttributes<"li"> {
   date: Date;
@@ -28,7 +28,7 @@ const { date, description, heading, href, image, loading }: Props = Astro.props;
   >
     <div class="flex flex-grow flex-col gap-2 p-4">
       <h2 class="text-lg md:text-xl">{heading}</h2>
-      <Date date={date} />
+      <FormattedDate date={date} />
       <p>{description}</p>
       <span
         class="group-hover/card:border-base-950 group-focus-visible/card:bg-focus-color group-hover/card:text-base-950 mt-auto mr-auto ml-0 flex w-fit items-center gap-2 border-b-2 border-transparent p-2 pl-0 transition-colors duration-300 group-focus-visible/card:border-black group-focus-visible/card:pl-2 group-focus-visible/card:text-black group-focus-visible/card:outline-2 dark:group-hover/card:border-white dark:group-hover/card:text-white"

@@ -4,11 +4,11 @@ description: "Demo page for the Floating banner component. See usage, examples, 
 slug: "components/banners/floating"
 ---
 
-import Section from "~/components/layout/wrappers/Section.astro";
-import Markdown from "~/components/layout/wrappers/Markdown.astro";
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
 
 <Section class="mt-20">
-<Markdown>
+<Prose>
 
 # Floating banner
 
@@ -16,12 +16,12 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 </Section>
 
-import FloatingBanner from "~/components/banners/Floating.astro";
+import BannerFloating from "~/components/blocks/BannerFloating.astro";
 
-<FloatingBanner
+<BannerFloating
   position="top"
   icon="material-symbols:rocket-launch-outline"
   heading="Lorem ipsum dolor sit amet, consectetur!"
@@ -36,13 +36,13 @@ import FloatingBanner from "~/components/banners/Floating.astro";
 />
 
 <Section>
-<Markdown>
+<Prose>
 
 ## How to use
 
 ```mdx
 <Section>
-<Markdown>
+<Prose>
 
 # Floating banner
 
@@ -50,12 +50,12 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor i
 labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat.
 
-</Markdown>
+</Prose>
 </Section>
 
-import FloatingBanner from "~/components/banners/Floating.astro";
+import BannerFloating from "~/components/blocks/BannerFloating.astro";
 
-<FloatingBanner
+<BannerFloating
   position="top"
   icon="material-symbols:notifications-active-outline"
   heading="Lorem ipsum dolor sit amet, consectetur!"
@@ -98,18 +98,18 @@ The `btns` prop is an array of `btn` objects.
 
 - [Material Symbols icons reference](https://icon-sets.iconify.design/material-symbols/)
 
-</Markdown>
+</Prose>
 </Section>
 
 <Section>
-<Markdown>
+<Prose>
 
 ## More examples
 
-</Markdown>
+</Prose>
 </Section>
 
-<FloatingBanner
+<BannerFloating
   position="bottom"
   icon="material-symbols:notifications-active-outline"
   heading="Lorem ipsum dolor sit amet, consectetur adipiscing elit"
@@ -130,7 +130,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
 />
 
 <Section class="mb-4 md:mb-12">
-<Markdown>
+<Prose>
 
 ---
 
@@ -149,5 +149,5 @@ If you have existing content authored in MDX, this integration will hopefully ma
 - [MDX Syntax Documentation](https://mdxjs.com/docs/what-is-mdx)
 - [Astro Usage Documentation](https://docs.astro.build/en/guides/markdown-content/#markdown-and-mdx-pages)
 
-</Markdown>
+</Prose>
 </Section>
