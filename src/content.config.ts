@@ -1,6 +1,6 @@
 import { glob } from "astro/loaders";
 import { defineCollection, z } from "astro:content";
-import slugify from "slugify";
+import { slugify } from "~/lib/slugify";
 
 const loadingOptions = z.object({
   leaflet: z.boolean().optional().default(false),
@@ -56,7 +56,7 @@ const posts = defineCollection({
       })
       .refine((data) => {
         if (!data.slug) {
-          data.slug = slugify(data.title, { lower: true });
+          data.slug = slugify(data.title);
         }
         return true;
       }),

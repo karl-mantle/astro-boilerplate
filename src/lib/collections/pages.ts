@@ -1,5 +1,5 @@
 import { getCollection } from "astro:content";
-import slugify from "slugify";
+import { slugify } from "~/lib/slugify";
 
 type Terms = {
   count?: number;
@@ -24,7 +24,7 @@ export const getPagesCategories = async (): Promise<Terms[]> => {
 
   const categoriesArray = Array.from(categories).map((category) => ({
     label: category,
-    slug: slugify(category, { lower: true }),
+    slug: slugify(category),
     type: "category",
   }));
 

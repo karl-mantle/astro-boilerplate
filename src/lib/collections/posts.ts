@@ -1,6 +1,6 @@
 import type { PostTerm } from "~/types";
 import { getCollection } from "astro:content";
-import slugify from "slugify";
+import { slugify } from "~/lib/slugify";
 
 export const getPosts = async () => {
   return (await getCollection("posts"))
@@ -16,16 +16,12 @@ export type PostsQuery = {
 };
 
 export const queryPosts = async ({ category, tag, exclude, max }: PostsQuery = {}) => {
-  const categorySlug = category && slugify(category, { lower: true });
-  const tagSlug = tag && slugify(tag, { lower: true });
+  const categorySlug = category && slugify(category);
+  const tagSlug = tag && slugify(tag);
 
   return (await getPosts())
-    .filter(
-      (entry) => !categorySlug || slugify(entry.data.category, { lower: true }) === categorySlug,
-    )
-    .filter(
-      (entry) => !tagSlug || entry.data.tags.some((t) => slugify(t, { lower: true }) === tagSlug),
-    )
+    .filter((entry) => !categorySlug || slugify(entry.data.category) === categorySlug)
+    .filter((entry) => !tagSlug || entry.data.tags.some((t) => slugify(t) === tagSlug))
     .filter((entry) => !exclude || entry.data.slug !== exclude)
     .slice(0, max);
 };
@@ -36,7 +32,7 @@ export const getCategories = async (): Promise<PostTerm[]> => {
 
   const categoriesArray = Array.from(categories).map((category) => ({
     label: category,
-    slug: slugify(category, { lower: true }),
+    slug: slugify(category),
     taxonomy: "category",
   }));
 
@@ -49,7 +45,7 @@ export const getTags = async (): Promise<PostTerm[]> => {
 
   const tagsArray = Array.from(tags).map((tag) => ({
     label: tag,
-    slug: slugify(tag, { lower: true }),
+    slug: slugify(tag),
     taxonomy: "tag",
   }));
 
@@ -64,26 +60,26 @@ export const getTerms = async (): Promise<PostTerm[]> => {
   return postsTermsArray.sort((a, b) => a.label.localeCompare(b.label));
 };
 
-export const getTagCounts = async (): Promise<PostTerm[]> => {
+export const countTags = async (): Promise<PostTerm[]> => {
   const posts = await getPosts();
-  const postsTagList: { label: string; posts: number }[] = [];
+  const postsTagList: { label: string; count: number }[] = [];
 
   posts.forEach((post) => {
     post.data.tags.forEach((tag: string) => {
       const existing = postsTagList.find((t) => t.label === tag);
       if (existing) {
-        existing.posts += 1;
+        existing.count += 1;
       } else {
-        postsTagList.push({ label: tag, posts: 1 });
+        postsTagList.push({ label: tag, count: 1 });
       }
     });
   });
 
   const postsTagsArray = postsTagList.map(
     (tag): PostTerm => ({
+      count: tag.count,
       label: tag.label,
-      posts: tag.posts,
-      slug: slugify(tag.label, { lower: true }),
+      slug: slugify(tag.label),
       taxonomy: "tag",
     }),
   );

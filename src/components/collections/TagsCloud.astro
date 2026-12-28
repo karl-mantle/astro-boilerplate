@@ -1,29 +1,15 @@
 ---
-import type { DataEntryMap } from "astro:content";
 import type { HTMLAttributes } from "astro/types";
-import { collectionsConfig } from "~/site.config";
-import { getPostsTagsCount } from "~/lib/collections/posts";
-import slugify from "slugify";
+import { countTags } from "~/lib/collections/posts";
 import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 
 interface Props extends HTMLAttributes<"ul"> {
-  contentCollection: keyof DataEntryMap;
+  threshold?: number;
 }
 
-const { contentCollection, class: className, ...rest } = Astro.props;
+const { threshold = 2, class: className, ...rest } = Astro.props;
 
-let tags;
-let tagsPermalink: string;
-switch (contentCollection) {
-  case "posts":
-    tags = await getPostsTagsCount();
-    tagsPermalink = collectionsConfig.permalink_posts_tag;
-    break;
-  default:
-    tags = await getPostsTagsCount();
-    break;
-}
-const threshold = 2;
+const tags = await countTags();
 const filteredTags = tags.filter((tag) => (tag.count ?? 0) >= threshold);
 
 function getTagSize(count?: number): string {
@@ -37,8 +23,8 @@ function getTagSize(count?: number): string {
 ---
 
 <ul
-  class:list={["not-prose flex flex-wrap gap-1 px-1", className]}
-  aria-label={`List of ${contentCollection} tags`}
+  aria-label="Tags"
+  class:list={["not-prose flex flex-wrap items-baseline gap-1 px-1", className]}
   {...rest}
 >
   {
@@ -46,9 +32,8 @@ function getTagSize(count?: number): string {
       <li>
         <ButtonText
           style={`font-size: ${getTagSize(tag.count)}`}
-          href={`${import.meta.env.BASE_URL}${tagsPermalink}${slugify(tag.label, { lower: true })}`}
+          href={`/posts/tag/${tag.slug}`}
           label={`#${tag.label.toLowerCase()}`}
-          aria-label={`View ${contentCollection} tagged with ${tag.label}`}
         />
       </li>
     ))

@@ -1,6 +1,6 @@
 export type PostTerm = {
+  count?: number;
   label: string;
-  posts?: number;
   slug: string;
   taxonomy: string;
 };

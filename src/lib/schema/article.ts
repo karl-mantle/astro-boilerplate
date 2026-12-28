@@ -1,6 +1,6 @@
 import type { CollectionEntry } from "astro:content";
-import slugify from "slugify";
 import { generalConfig } from "~/site.config";
+import { slugify } from "~/lib/slugify";
 import { cleanUrl, getCommonStructuredData } from "~/lib/schema/common";
 
 export function createArticle(url: URL, entry: CollectionEntry<"posts">) {

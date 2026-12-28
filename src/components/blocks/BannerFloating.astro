@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from "astro/types";
 import { Icon } from "astro-icon/components";
 import ButtonGroup from "~/components/ui/buttons/ButtonGroup.astro";
-import slugify from "slugify";
+import { slugify } from "~/lib/slugify";
 
 interface Props extends HTMLAttributes<"aside"> {
   buttons?: {
@@ -20,7 +20,7 @@ const { buttons = [], description, heading, icon, position, class: className } =
 ---
 
 <aside
-  id={slugify(heading, { lower: true })}
+  id={slugify(heading)}
   class:list={[
     "bg-base-200 dark:bg-base-800 fixed z-100 py-4 md:py-8",
     position === "top" ? "top-0 right-0 left-0" : "right-0 bottom-0 left-0",
@@ -41,7 +41,7 @@ const { buttons = [], description, heading, icon, position, class: className } =
       </div>
 
       <button
-        id={`close-${slugify(heading, { lower: true })}`}
+        id={`close-${slugify(heading)}`}
         type="button"
         class="absolute top-4 right-4 md:top-6 md:right-6"
         aria-label="Dismiss notification"
@@ -56,7 +56,7 @@ const { buttons = [], description, heading, icon, position, class: className } =
 
 <script
   define:vars={{
-    id: slugify(heading, { lower: true }),
+    id: slugify(heading),
   }}
 >
   const banner = document.getElementById(`${id}`);

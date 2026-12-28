@@ -2,8 +2,8 @@
 import type { ImageMetadata } from "astro";
 import type { HTMLAttributes } from "astro/types";
 import { Picture } from "astro:assets";
-import { collectionsConfig, imagesConfig } from "~/site.config";
-import slugify from "slugify";
+import { imagesConfig } from "~/site.config";
+import { slugify } from "~/lib/slugify";
 import FormattedDate from "~/components/ui/FormattedDate.astro";
 import PostAuthor from "~/components/collections/PostAuthor.astro";
 import ButtonText from "~/components/ui/buttons/ButtonText.astro";
@@ -47,7 +47,7 @@ const { author, category, date, heading, image } = Astro.props;
         <FormattedDate class="self-center" date={date} />
         <span>|</span>
         <ButtonText
-          href={`${import.meta.env.BASE_URL}${collectionsConfig.permalink_posts_category}${slugify(category, { lower: true })}`}
+          href={`/posts/category/${slugify(category)}`}
           label={category}
           data-pagefind-filter={`category:${category}`}
         />
