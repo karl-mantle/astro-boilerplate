@@ -89,12 +89,10 @@ const { accessKey, siteKey, class: className, ...rest }: Props = Astro.props;
           if (response.status == 200) {
             feedback.innerHTML = json.message;
           } else {
-            console.log(response);
             feedback.innerHTML = json.message;
           }
         })
         .catch((error) => {
-          console.log(error);
           feedback.innerHTML = "Something went wrong!";
         })
         .then(function () {
