@@ -15,7 +15,7 @@ interface Props extends HTMLAttributes<"ol"> {
   variant: "default" | "list" | "image" | "preview" | "row";
 }
 
-const { category, columns = 3, max = 3, variant = "image", class: className }: Props = Astro.props;
+const { category, columns = 3, max = 3, variant = "image", class: className } = Astro.props;
 
 const entries = await getPostsByCategory(category, max);
 ---

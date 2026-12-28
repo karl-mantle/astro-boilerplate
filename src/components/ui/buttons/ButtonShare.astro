@@ -8,7 +8,7 @@ interface Props extends HTMLAttributes<"button"> {
   title: string;
 }
 
-const { description, label, title, class: className, ...rest }: Partial<Props> = Astro.props;
+const { description, label, title, class: className, ...rest } = Astro.props;
 ---
 
 <button
@@ -31,9 +31,9 @@ const { description, label, title, class: className, ...rest }: Partial<Props> =
 
 <script>
   function initShareBtn() {
-    const btns = document.querySelectorAll<HTMLButtonElement>("[data-native-share-btn]");
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-native-share-btn]");
 
-    btns.forEach((btn) => {
+    buttons.forEach((btn) => {
       if (!navigator.share) {
         btn.disabled = true;
         btn.setAttribute("aria-disabled", "true");

@@ -8,10 +8,10 @@ import EmbedVimeo from "~/components/media/EmbedVimeo.astro";
 import EmbedYouTube from "~/components/media/EmbedYouTube.astro";
 
 interface Props extends HTMLAttributes<"header"> {
-  btns?: {
+  buttons?: {
     href: string;
     label: string;
-    type: "primary" | "secondary" | "text" | "icon";
+    variant: "primary" | "secondary" | "text" | "icon";
   }[];
   description: string;
   heading: string;
@@ -35,15 +35,7 @@ const aspectMap = {
   video: "aspect-video",
 };
 
-const {
-  btns,
-  description,
-  heading,
-  image,
-  layout = {},
-  video,
-  class: className,
-}: Props = Astro.props;
+const { buttons, description, heading, image, layout = {}, video, class: className } = Astro.props;
 ---
 
 <header
@@ -63,7 +55,7 @@ const {
       {description && <p>{description}</p>}
     </div>
 
-    {btns && btns.length > 0 && <ButtonGroup btns={btns} />}
+    {buttons && buttons.length > 0 && <ButtonGroup buttons={buttons} />}
   </div>
 
   {

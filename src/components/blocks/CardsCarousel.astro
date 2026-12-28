@@ -8,7 +8,7 @@ interface Props extends HTMLAttributes<"div"> {
   columns: number;
 }
 
-const { columns, class: className, ...rest }: Props = Astro.props;
+const { columns, class: className, ...rest } = Astro.props;
 
 const iconSize = 24;
 

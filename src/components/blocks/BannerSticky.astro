@@ -4,17 +4,17 @@ import { Icon } from "astro-icon/components";
 import ButtonGroup from "~/components/ui/buttons/ButtonGroup.astro";
 
 interface Props extends HTMLAttributes<"section"> {
-  btns?: {
+  buttons?: {
     href: string;
     label: string;
-    type: "primary" | "secondary" | "text" | "icon";
+    variant: "primary" | "secondary" | "text" | "icon";
   }[];
   description?: string;
   heading: string;
   icon?: string;
 }
 
-const { btns = [], description, heading, icon, class: className }: Props = Astro.props;
+const { buttons = [], description, heading, icon, class: className } = Astro.props;
 ---
 
 <section
@@ -37,6 +37,6 @@ const { btns = [], description, heading, icon, class: className }: Props = Astro
       </div>
     </div>
 
-    {btns.length > 0 && <ButtonGroup btns={btns} />}
+    {buttons.length > 0 && <ButtonGroup buttons={buttons} />}
   </div>
 </section>

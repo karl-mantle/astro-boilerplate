@@ -4,7 +4,7 @@ import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 
 interface Props extends HTMLAttributes<"section"> {
   columns?: number;
-  btns: {
+  buttons: {
     href: string;
     icon?: string;
     label: string;
@@ -12,7 +12,7 @@ interface Props extends HTMLAttributes<"section"> {
   heading?: string;
 }
 
-const { btns, columns = 5, heading, class: className }: Props = Astro.props;
+const { buttons, columns = 5, heading, class: className } = Astro.props;
 ---
 
 <section class:list={["bg-base-200 dark:bg-base-800 py-4 md:py-8", className]}>
@@ -31,7 +31,7 @@ const { btns, columns = 5, heading, class: className }: Props = Astro.props;
       ]}
     >
       {
-        btns.map((btn) => (
+        buttons.map((btn) => (
           <li class="place-self-start">
             <ButtonText href={btn.href} label={btn.label} icon={btn.icon} iconSize={24} />
           </li>

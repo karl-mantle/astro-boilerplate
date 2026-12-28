@@ -23,7 +23,7 @@ const {
   href,
   class: className,
   ...rest
-}: Partial<Props> = Astro.props;
+} = Astro.props;
 
 const newTabAttributes = openNewTab ? { target: "_blank", rel: "noreferrer noopener" } : {};
 ---

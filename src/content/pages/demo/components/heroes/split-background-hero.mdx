@@ -48,7 +48,7 @@ import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 
 | Prop          | Type                       | Description                                                                  |
 | ------------- | -------------------------- | ---------------------------------------------------------------------------- |
-| `btns`        | array of objects           | _(optional)_ An array of button objects to render. [See below.](#btn-object) |
+| `buttons`     | array of objects           | _(optional)_ An array of button objects to render. [See below.](#btn-object) |
 | `description` | string                     | _(optional)_ The card description or supporting text.                        |
 | `heading`     | string                     | The heading displayed by the card, `<h1-4>`                                  |
 | `image`       | object                     | _(optional)_ Image data for the component. [See below.](#image-object)       |
@@ -66,7 +66,7 @@ import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 - `type` — `"primary"` \| `"secondary"` \| `"text"`  
   Determines which button style component is rendered.
 
-The `btns` prop is an array of `btn` objects.
+The `buttons` prop is an array of `btn` objects.
 
 #### `image` object
 
@@ -113,16 +113,16 @@ The `btns` prop is an array of `btn` objects.
     aspect: "video",
     mirror: true,
   }}
-  btns={[
+  buttons={[
     {
       href: "#main",
       label: "Go to top",
-      type: "primary",
+      variant: "primary",
     },
     {
       href: "#more-examples",
       label: "More examples",
-      type: "secondary",
+      variant: "secondary",
       icon: "material-symbols:arrow-right-alt",
     },
   ]}

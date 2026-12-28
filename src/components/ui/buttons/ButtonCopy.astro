@@ -14,7 +14,7 @@ const {
   labelSuccess,
   class: className,
   ...rest
-}: Partial<Props> = Astro.props;
+} = Astro.props;
 ---
 
 <button
@@ -60,10 +60,10 @@ const {
 
 <script>
   function initClickToCopy() {
-    const btns = document.querySelectorAll<HTMLButtonElement>("[data-copy-btn]");
-    if (!btns.length) return;
+    const buttons = document.querySelectorAll<HTMLButtonElement>("[data-copy-btn]");
+    if (!buttons.length) return;
 
-    btns.forEach((btn) => {
+    buttons.forEach((btn) => {
       if (btn.dataset.bound === "true") return;
       btn.dataset.bound = "true";
 

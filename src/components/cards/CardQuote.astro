@@ -20,7 +20,7 @@ interface Props extends HTMLAttributes<"figure"> {
   quote: string;
 }
 
-const { attribution, layout = {}, quote, class: className }: Props = Astro.props;
+const { attribution, layout = {}, quote, class: className } = Astro.props;
 ---
 
 <figure

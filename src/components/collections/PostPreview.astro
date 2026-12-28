@@ -22,7 +22,7 @@ interface Props extends HTMLAttributes<"li"> {
   loading?: "eager" | "lazy";
 }
 
-const { category, content, date, heading, href, image, loading }: Props = Astro.props;
+const { category, content, date, heading, href, image, loading } = Astro.props;
 ---
 
 <li class="flex flex-col gap-2">

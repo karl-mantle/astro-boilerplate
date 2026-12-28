@@ -22,7 +22,7 @@ laboris nisi ut aliquip ex ea commodo consequat.
 
 <ListSignposting
   heading="Lorem ipsum dolor sit amet, consectetur!"
-  btns={[
+  buttons={[
     {
       href: "#more-examples",
       label: "Learn more",
@@ -83,7 +83,7 @@ import ListSignposting from "~/components/blocks/ListSignposting.astro";
 
 <ListSignposting
   heading="Lorem ipsum dolor sit amet, consectetur!"
-  btns={[
+  buttons={[
     {
       href: "#more-examples",
       label: "Learn more",
@@ -128,7 +128,7 @@ import ListSignposting from "~/components/blocks/ListSignposting.astro";
 | Prop        | Type                        | Description                                                                         |
 | ----------- | --------------------------- | ----------------------------------------------------------------------------------- |
 | `columns`   | number                      | _(optional)_ Number of columns to display the features on desktop. Default is `3`.  |
-| `btns`      | array of objects            | _(optional)_ An array of button objects to render. [See fields below.](#btn-object) |
+| `buttons`   | array of objects            | _(optional)_ An array of button objects to render. [See fields below.](#btn-object) |
 | `heading`   | string                      | The heading or title displayed by the component, usually a heading element `<h1-4>` |
 | `class`     | string                      | _(optional)_ Additional classes applied to the root `<section>`.                    |
 | _(extends)_ | `HTMLAttributes<"section">` | _(optional)_ All standard HTML attributes for a `<section>`.                        |
@@ -161,7 +161,7 @@ import ListSignposting from "~/components/blocks/ListSignposting.astro";
   columns={2}
   class="bg-base-200 dark:bg-base-800 mb-4 md:mb-8"
   heading="Lorem ipsum dolor sit amet, consectetur adipiscing elit"
-  btns={[
+  buttons={[
     {
       href: "#more-examples",
       label: "Learn more",
@@ -204,7 +204,7 @@ import ListSignposting from "~/components/blocks/ListSignposting.astro";
   columns={4}
   class="mb-4 md:mb-8"
   heading="Ut enim ad minim veniam"
-  btns={[
+  buttons={[
     {
       href: "#more-examples",
       label: "Learn more",
@@ -246,7 +246,7 @@ import ListSignposting from "~/components/blocks/ListSignposting.astro";
 <ListSignposting
   class="mb-4 md:mb-8"
   heading="Our latest quarterly report is available now"
-  btns={[
+  buttons={[
     {
       href: "#more-examples",
       label: "Learn more",

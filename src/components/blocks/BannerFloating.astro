@@ -5,10 +5,10 @@ import ButtonGroup from "~/components/ui/buttons/ButtonGroup.astro";
 import slugify from "slugify";
 
 interface Props extends HTMLAttributes<"aside"> {
-  btns?: {
+  buttons?: {
     href: string;
     label: string;
-    type: "primary" | "secondary" | "text" | "icon";
+    variant: "primary" | "secondary" | "text" | "icon";
   }[];
   description?: string;
   heading: string;
@@ -16,7 +16,7 @@ interface Props extends HTMLAttributes<"aside"> {
   position: "top" | "bottom";
 }
 
-const { btns = [], description, heading, icon, position, class: className }: Props = Astro.props;
+const { buttons = [], description, heading, icon, position, class: className } = Astro.props;
 ---
 
 <aside
@@ -50,7 +50,7 @@ const { btns = [], description, heading, icon, position, class: className }: Pro
       </button>
     </div>
 
-    {btns.length > 0 && <ButtonGroup btns={btns} />}
+    {buttons.length > 0 && <ButtonGroup buttons={buttons} />}
   </div>
 </aside>
 

@@ -12,7 +12,7 @@ interface Props extends HTMLAttributes<"section"> {
   iconSize?: number;
 }
 
-const { columns = 3, features, heading, iconSize = 24, class: className }: Props = Astro.props;
+const { columns = 3, features, heading, iconSize = 24, class: className } = Astro.props;
 ---
 
 <section class:list={["py-4 md:py-8", className]}>

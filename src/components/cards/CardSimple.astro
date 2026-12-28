@@ -6,10 +6,10 @@ import { imagesConfig } from "~/site.config";
 import ButtonGroup from "~/components/ui/buttons/ButtonGroup.astro";
 
 interface Props extends HTMLAttributes<"div"> {
-  btns?: {
+  buttons?: {
     href: string;
     label: string;
-    type: "primary" | "secondary" | "text" | "icon";
+    variant: "primary" | "secondary" | "text" | "icon";
   }[];
   description?: string;
   heading: string;
@@ -23,7 +23,7 @@ interface Props extends HTMLAttributes<"div"> {
   };
 }
 
-const { btns, description, heading, image, layout = {}, class: className }: Props = Astro.props;
+const { buttons, description, heading, image, layout = {}, class: className } = Astro.props;
 ---
 
 <div
@@ -52,6 +52,6 @@ const { btns, description, heading, image, layout = {}, class: className }: Prop
     <h3>{heading}</h3>
     {description && <p>{description}</p>}
 
-    {btns && btns.length > 0 && <ButtonGroup btns={btns} />}
+    {buttons && buttons.length > 0 && <ButtonGroup buttons={buttons} />}
   </div>
 </div>

@@ -6,21 +6,21 @@ import ButtonSecondary from "~/components/ui/buttons/ButtonSecondary.astro";
 import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 
 interface Props extends HTMLAttributes<"div"> {
-  btns: {
+  buttons: {
     href: string;
     label: string;
-    type: "primary" | "secondary" | "text" | "icon";
+    variant: "primary" | "secondary" | "text" | "icon";
     icon?: string;
     iconReverse?: boolean;
   }[];
 }
 
-const { btns, class: className, ...rest }: Partial<Props> = Astro.props;
+const { buttons, class: className, ...rest } = Astro.props;
 ---
 
 <div class:list={["flex w-full flex-col gap-2 md:w-fit md:flex-row md:gap-4", className]} {...rest}>
   {
-    btns.map((btn) => (
+    buttons.map((btn) => (
       <>
         {btn.type === "primary" && (
           <ButtonPrimary

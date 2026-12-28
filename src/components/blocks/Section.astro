@@ -5,7 +5,7 @@ interface Props extends HTMLAttributes<"section"> {
   columns: number;
 }
 
-const { columns, class: className }: Props = Astro.props;
+const { columns, class: className } = Astro.props;
 ---
 
 <section
