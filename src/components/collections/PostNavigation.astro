@@ -5,14 +5,14 @@ import { collectionsConfig } from "~/site.config";
 import ButtonIcon from "~/components/ui/buttons/ButtonIcon.astro";
 
 interface Props extends HTMLAttributes<"nav"> {
-  nextEntry: CollectionEntry<"posts">;
-  prevEntry: CollectionEntry<"posts">;
+  nextEntry: CollectionEntry<"posts"> | null;
+  prevEntry: CollectionEntry<"posts"> | null;
 }
 
 const { nextEntry, prevEntry } = Astro.props;
 ---
 
-<nav class="hidden justify-between gap-4 px-4 md:flex" aria-label="Post navigation">
+<nav class="hidden justify-between gap-4 md:flex" aria-label="Post navigation">
   {
     prevEntry && (
       <ButtonIcon

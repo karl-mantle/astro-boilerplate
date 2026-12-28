@@ -1,0 +1,68 @@
+---
+import type { GetStaticPathsOptions, GetStaticPathsResult, Page } from "astro";
+import type { CollectionEntry } from "astro:content";
+import type { PostTerm } from "~/types";
+import { siteOptions } from "~/site.config";
+import { getTerms, queryPosts } from "~/lib/collections/posts";
+import Base from "~/layouts/Base.astro";
+import Archive from "~/layouts/Archive.astro";
+
+interface Props {
+  page: Page<CollectionEntry<"posts">>;
+  term: PostTerm;
+}
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const terms: PostTerm[] = await getTerms();
+  let paths: GetStaticPathsResult = [];
+
+  for (const term of terms) {
+    const { label, slug, taxonomy } = term;
+
+    let entries;
+    switch (taxonomy) {
+      case "category":
+        entries = await queryPosts({ category: label });
+        break;
+      case "tag":
+        entries = await queryPosts({ tag: label });
+        break;
+      default:
+        entries = await queryPosts({ category: label });
+    }
+
+    const paginatedTerms = paginate(entries, {
+      params: { terms: `${taxonomy}/${slug}` },
+      pageSize: siteOptions.pageSize,
+    });
+
+    paginatedTerms.forEach((path) => {
+      path.props = { ...path.props, term };
+    });
+
+    paths = paths.concat(paginatedTerms);
+  }
+
+  return paths;
+}
+
+const { page, term } = Astro.props;
+
+const title =
+  term.taxonomy === "category"
+    ? `“${term.label}” Category Posts Archive ${siteOptions.titleSeparator} Page ${page.currentPage}`
+    : `“${term.label}” Tag Posts Archive ${siteOptions.titleSeparator} Page ${page.currentPage}`;
+
+const metaDescription =
+  term.taxonomy === "category"
+    ? `View all posts in the category “${term.label}”.`
+    : `View all posts tagged with “${term.label}”.`;
+
+const heading = term.taxonomy === "category" ? `Category: ${term.label}` : `Tag: ${term.label}`;
+
+const description = `Showing ${page.start + 1} to ${page.end + 1} of ${page.total} posts.`;
+---
+
+<Base description={metaDescription} page={page} title={title} type="collectionPage">
+  <Archive collection="posts" description={description} heading={heading} page={page} />
+</Base>

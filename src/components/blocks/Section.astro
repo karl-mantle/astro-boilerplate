@@ -10,7 +10,7 @@ const { columns, class: className } = Astro.props;
 
 <section
   class:list={[
-    "contain grid grid-cols-1 gap-4",
+    "contain grid grid-cols-1 gap-4 md:gap-8",
     columns === 2 && "md:grid-cols-2",
     columns === 3 && "md:grid-cols-3",
     columns === 4 && "md:grid-cols-4",

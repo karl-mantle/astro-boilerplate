@@ -1,0 +1,87 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { queryPosts, type PostsQuery } from "~/lib/collections/posts";
+import PostListCard from "~/components/collections/PostListCard.astro";
+import PostListItem from "~/components/collections/PostListItem.astro";
+import PostListPreview from "~/components/collections/PostListPreview.astro";
+
+interface Props extends PostsQuery, HTMLAttributes<"ol"> {
+  variant?: "card" | "item" | "preview";
+  columns?: 1 | 2 | 3 | 4;
+  loading?: "eager" | "lazy";
+}
+
+const {
+  variant = "card",
+  columns = 1,
+  loading,
+  category,
+  tag,
+  exclude,
+  max,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const entries = await queryPosts({ category, tag, exclude, max });
+
+const getLoading = (index: number) => (index < columns ? loading : "lazy");
+---
+
+{
+  entries.length > 0 ? (
+    <ol
+      class:list={[
+        "not-prose grid w-full grid-cols-1 gap-4 md:gap-8",
+        columns === 2 && "md:grid-cols-2",
+        columns === 3 && "md:grid-cols-3",
+        columns === 4 && "md:grid-cols-2 lg:grid-cols-4",
+        className,
+      ]}
+      {...rest}
+    >
+      {entries.map((entry, index) => {
+        const { category, description, image, pubDate, slug, title, updatedDate } = entry.data;
+        const href = `/posts/${slug}/`;
+
+        switch (variant) {
+          case "item":
+            return (
+              <PostListItem
+                category={category}
+                date={pubDate}
+                description={description}
+                heading={title}
+                href={href}
+              />
+            );
+          case "preview":
+            return (
+              <PostListPreview
+                category={category}
+                content={entry.rendered}
+                date={updatedDate ?? pubDate}
+                heading={title}
+                href={href}
+                image={image}
+                loading={getLoading(index)}
+              />
+            );
+          default:
+            return (
+              <PostListCard
+                date={pubDate}
+                description={description}
+                heading={title}
+                href={href}
+                image={image}
+                loading={getLoading(index)}
+              />
+            );
+        }
+      })}
+    </ol>
+  ) : (
+    <slot name="empty" />
+  )
+}

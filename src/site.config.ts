@@ -1,9 +1,19 @@
+export const siteOptions = {
+  name: "Astro Skeleton Starter Theme",
+  shortName: "astro-skeleton",
+  siteDescription:
+    "A starter theme for Astro that includes a basic site structure, sample pages, and a collection of components.",
+  locale: "en-GB",
+  pageSize: 9,
+  titleSeparator: "~",
+};
+
 export const generalConfig = {
   // site identity
-  url: new URL("https://karl-mantle.github.io/astro-skeleton/"),
+  url: new URL("https://karl-mantle.github.io/"),
   name: "astro-skeleton",
   short_name: "astro-skeleton",
-  title_separator: "-",
+  title_separator: "~",
   description:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquam.",
   logo: {
@@ -56,6 +66,7 @@ export const collectionsConfig = {
 };
 
 export const imagesConfig = {
+  //imageProfiles
   full: {
     sizes: "(max-width: 640px) 480px, (max-width: 1024px) 1024px, 1920px",
     widths: [480, 1024, 1920],
@@ -88,7 +99,7 @@ export const socialLinks = [
     show: true,
   },
   {
-    href: "/astro-skeleton/rss.xml",
+    href: "/rss.xml",
     icon: "material-symbols:rss-feed",
     label: "Subscribe to RSS feed",
     show: true,
@@ -99,13 +110,13 @@ export const headerNavigation = [
   {
     id: "collections",
     parentId: null,
-    url: "/astro-skeleton/collections",
+    url: "",
     label: "Collections",
   },
   {
     id: "posts",
     parentId: "collections",
-    url: "/astro-skeleton/collections/posts",
+    url: "/posts/",
     label: "Posts",
   },
   {
@@ -123,37 +134,37 @@ export const headerNavigation = [
   {
     id: "cta-banner",
     parentId: "banners",
-    url: "/astro-skeleton/components/banners/cta",
+    url: "/components/banners/cta/",
     label: "CTA banner",
   },
   {
     id: "default-banner",
     parentId: "banners",
-    url: "/astro-skeleton/components/banners/default",
+    url: "/components/banners/default/",
     label: "Default banner",
   },
   {
     id: "features-banner",
     parentId: "banners",
-    url: "/astro-skeleton/components/banners/features",
+    url: "/components/banners/features/",
     label: "Features banner",
   },
   {
     id: "floating-banner",
     parentId: "banners",
-    url: "/astro-skeleton/components/banners/floating",
+    url: "/components/banners/floating/",
     label: "Floating banner",
   },
   {
     id: "signposting-banner",
     parentId: "banners",
-    url: "/astro-skeleton/components/banners/signposting",
+    url: "/components/banners/signposting/",
     label: "Signposting banner",
   },
   {
     id: "sticky-banner",
     parentId: "banners",
-    url: "/astro-skeleton/components/banners/sticky",
+    url: "/components/banners/sticky/",
     label: "Sticky banner",
   },
   {
@@ -165,43 +176,43 @@ export const headerNavigation = [
   {
     id: "default-cards",
     parentId: "cards",
-    url: "/astro-skeleton/components/cards/default",
+    url: "/components/cards/default/",
     label: "Default",
   },
   {
     id: "clickable-cards",
     parentId: "cards",
-    url: "/astro-skeleton/components/cards/clickable",
+    url: "/components/cards/clickable/",
     label: "Clickable",
   },
   {
     id: "feature-cards",
     parentId: "cards",
-    url: "/astro-skeleton/components/cards/feature",
+    url: "/components/cards/feature/",
     label: "Feature",
   },
   {
     id: "image-cards",
     parentId: "cards",
-    url: "/astro-skeleton/components/cards/image",
+    url: "/components/cards/image/",
     label: "Image",
   },
   {
     id: "quote-cards",
     parentId: "cards",
-    url: "/astro-skeleton/components/cards/quote",
+    url: "/components/cards/quote/",
     label: "Quote",
   },
   {
     id: "review-cards",
     parentId: "cards",
-    url: "/astro-skeleton/components/cards/review",
+    url: "/components/cards/review/",
     label: "Review",
   },
   {
     id: "statistic-cards",
     parentId: "cards",
-    url: "/astro-skeleton/components/cards/statistic",
+    url: "/components/cards/statistic/",
     label: "Statistic",
   },
   {
@@ -213,19 +224,19 @@ export const headerNavigation = [
   {
     id: "default-hero",
     parentId: "heroes",
-    url: "/astro-skeleton/components/heroes/default",
+    url: "/components/heroes/default/",
     label: "Default",
   },
   {
     id: "split-background-hero",
     parentId: "heroes",
-    url: "/astro-skeleton/components/heroes/split-background",
+    url: "/components/heroes/split-background/",
     label: "Split Background",
   },
   {
     id: "full-background-hero",
     parentId: "heroes",
-    url: "/astro-skeleton/components/heroes/full-background",
+    url: "/components/heroes/full-background/",
     label: "Full Background",
   },
   {
@@ -237,13 +248,13 @@ export const headerNavigation = [
   {
     id: "leaflet-map",
     parentId: "interactive",
-    url: "/astro-skeleton/components/interactive/leaflet-map",
+    url: "/components/interactive/leaflet-map/",
     label: "Leaflet Map",
   },
   {
     id: "web3-form",
     parentId: "interactive",
-    url: "/astro-skeleton/components/interactive/web3-form",
+    url: "/components/interactive/web3-form/",
     label: "Web3 Form",
   },
   {
@@ -255,25 +266,25 @@ export const headerNavigation = [
   {
     id: "gallery-carousel",
     parentId: "media",
-    url: "/astro-skeleton/components/media/gallery-carousel",
+    url: "/components/media/gallery-carousel/",
     label: "Gallery Carousel",
   },
   {
     id: "vimeo-embed",
     parentId: "media",
-    url: "/astro-skeleton/components/media/vimeo-embed",
+    url: "/components/media/vimeo-embed/",
     label: "Vimeo Embed",
   },
   {
     id: "youtube=embed",
     parentId: "media",
-    url: "/astro-skeleton/components/media/youtube-embed",
+    url: "/components/media/youtube-embed/",
     label: "YouTube Embed",
   },
   {
     id: "ui",
     parentId: "components",
-    url: "/astro-skeleton/components/ui",
+    url: "/components/ui/",
     label: "UI",
   },
   {
@@ -285,25 +296,25 @@ export const headerNavigation = [
   {
     id: "sample-page-1",
     parentId: "sample-pages",
-    url: "/astro-skeleton/sample-pages/sample-page-1",
+    url: "/sample-pages/sample-page-1/",
     label: "Sample Page 1",
   },
   {
     id: "sample-page-2",
     parentId: "sample-pages",
-    url: "/astro-skeleton/sample-pages/sample-page-2",
+    url: "/sample-pages/sample-page-2/",
     label: "Sample Page 2",
   },
   {
     id: "sample-page-3",
     parentId: "sample-pages",
-    url: "/astro-skeleton/sample-pages/sample-page-3",
+    url: "/sample-pages/sample-page-3/",
     label: "Sample Page 3",
   },
   {
     id: "sample-page-4",
     parentId: "sample-pages",
-    url: "/astro-skeleton/sample-pages/sample-page-4",
+    url: "/sample-pages/sample-page-4/",
     label: "Sample Page 4",
   },
 ];
@@ -312,37 +323,37 @@ export const footerNavigation = [
   {
     id: "collections",
     parentId: null,
-    url: "/astro-skeleton/collections",
+    url: "",
     label: "Collections",
   },
   {
     id: "posts",
     parentId: "collections",
-    url: "/astro-skeleton/collections/posts",
+    url: "/posts/",
     label: "Posts",
   },
   {
     id: "profiles",
     parentId: "collections",
-    url: "/astro-skeleton/collections/profiles",
+    url: "/profiles/",
     label: "Profiles",
   },
   {
     id: "locations",
     parentId: "collections",
-    url: "/astro-skeleton/collections/locations",
+    url: "/locations/",
     label: "Locations",
   },
   {
     id: "components",
     parentId: null,
-    url: "/astro-skeleton/components",
+    url: "/components/",
     label: "Components",
   },
   {
     id: "gallery",
     parentId: "components",
-    url: "/astro-skeleton/components/gallery",
+    url: "/components/gallery/",
     label: "Gallery",
   },
   {
@@ -354,13 +365,13 @@ export const footerNavigation = [
   {
     id: "contact-us",
     parentId: "sample-pages",
-    url: "/astro-skeleton/sample-pages/contact-us",
+    url: "/sample-pages/contact-us/",
     label: "Contact us",
   },
   {
     id: "faqs",
     parentId: "sample-pages",
-    url: "/astro-skeleton/sample-pages/faqs",
+    url: "/sample-pages/faqs/",
     label: "FAQs",
   },
 ];

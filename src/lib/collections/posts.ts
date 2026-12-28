@@ -1,85 +1,92 @@
+import type { PostTerm } from "~/types";
 import { getCollection } from "astro:content";
 import slugify from "slugify";
 
-type Terms = {
-  count?: number;
-  label: string;
-  slug: string;
-  type: string;
-};
-
-export const getPosts = async (max?: number) => {
+export const getPosts = async () => {
   return (await getCollection("posts"))
     .filter((entry) => !entry.data.draft)
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+};
+
+export type PostsQuery = {
+  category?: string;
+  tag?: string;
+  exclude?: string;
+  max?: number;
+};
+
+export const queryPosts = async ({ category, tag, exclude, max }: PostsQuery = {}) => {
+  const categorySlug = category && slugify(category, { lower: true });
+  const tagSlug = tag && slugify(tag, { lower: true });
+
+  return (await getPosts())
+    .filter(
+      (entry) => !categorySlug || slugify(entry.data.category, { lower: true }) === categorySlug,
+    )
+    .filter(
+      (entry) => !tagSlug || entry.data.tags.some((t) => slugify(t, { lower: true }) === tagSlug),
+    )
+    .filter((entry) => !exclude || entry.data.slug !== exclude)
     .slice(0, max);
 };
 
-export const getPostsByCategory = async (category: string, max?: number) => {
-  return (await getPosts(max))
-    .filter((entry) => entry.data.category.includes(category))
-    .slice(0, max);
-};
-
-export const getPostsByTag = async (tag: string, max?: number) => {
-  return (await getPosts(max)).filter((entry) => entry.data.tags.includes(tag)).slice(0, max);
-};
-
-export const getPostsCategories = async (): Promise<Terms[]> => {
+export const getCategories = async (): Promise<PostTerm[]> => {
   const posts = await getPosts();
   const categories = new Set(posts.map((entry) => entry.data.category));
 
   const categoriesArray = Array.from(categories).map((category) => ({
     label: category,
     slug: slugify(category, { lower: true }),
-    type: "category",
+    taxonomy: "category",
   }));
 
   return categoriesArray.sort((a, b) => a.label.localeCompare(b.label));
 };
 
-export const getPostsTags = async (): Promise<Terms[]> => {
+export const getTags = async (): Promise<PostTerm[]> => {
   const posts = await getPosts();
   const tags = new Set(posts.flatMap((entry) => entry.data.tags));
 
   const tagsArray = Array.from(tags).map((tag) => ({
     label: tag,
     slug: slugify(tag, { lower: true }),
-    type: "tag",
+    taxonomy: "tag",
   }));
 
   return tagsArray.sort((a, b) => a.label.localeCompare(b.label));
 };
 
-export const getPostsTerms = async (): Promise<Terms[]> => {
-  const postsCategories = await getPostsCategories();
-  const postsTags = await getPostsTags();
+export const getTerms = async (): Promise<PostTerm[]> => {
+  const postsCategories = await getCategories();
+  const postsTags = await getTags();
   const postsTermsArray = postsCategories.concat(postsTags);
 
   return postsTermsArray.sort((a, b) => a.label.localeCompare(b.label));
 };
 
-export const getPostsTagsCount = async (): Promise<Terms[]> => {
+export const getTagCounts = async (): Promise<PostTerm[]> => {
   const posts = await getPosts();
-  const postsTagList: { label: string; count: number }[] = [];
+  const postsTagList: { label: string; posts: number }[] = [];
 
   posts.forEach((post) => {
     post.data.tags.forEach((tag: string) => {
       const existing = postsTagList.find((t) => t.label === tag);
       if (existing) {
-        existing.count += 1;
+        existing.posts += 1;
       } else {
-        postsTagList.push({ label: tag, count: 1 });
+        postsTagList.push({ label: tag, posts: 1 });
       }
     });
   });
 
-  const postsTagsArray = postsTagList.map((tag) => ({
-    count: tag.count,
-    label: tag.label,
-    slug: slugify(tag.label, { lower: true }),
-    type: "tag",
-  }));
+  const postsTagsArray = postsTagList.map(
+    (tag): PostTerm => ({
+      label: tag.label,
+      posts: tag.posts,
+      slug: slugify(tag.label, { lower: true }),
+      taxonomy: "tag",
+    }),
+  );
 
   return postsTagsArray.sort((a, b) => a.label.localeCompare(b.label));
 };

@@ -86,11 +86,11 @@ const { buttons, description, heading, image, layout = {}, video, class: classNa
   }
 
   <div
-    class="bg-base-950 contain dark z-5 flex h-full flex-col justify-end gap-4 py-4 text-white md:bg-transparent md:pt-36 md:pb-16"
+    class="bg-base-950 contain dark z-5 flex h-full w-full flex-col justify-end gap-4 py-4 text-white md:bg-transparent md:pt-36 md:pb-16"
   >
-    <div class="flex flex-col gap-2 md:gap-4">
-      <h1 class="max-w-[75ch]">{heading}</h1>
-      {description && <p class="max-w-[75ch]">{description}</p>}
+    <div class="max-w-a11y flex flex-col gap-2 md:gap-4">
+      <h1>{heading}</h1>
+      {description && <p>{description}</p>}
     </div>
 
     {buttons && buttons.length > 0 && <ButtonGroup buttons={buttons} />}

@@ -20,7 +20,7 @@ import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 
 import Section from "~/components/blocks/Section.astro";
 import Prose from "~/components/blocks/Prose.astro";
-import RecentPosts from "~/components/collections/RecentPosts.astro";
+import PostList from "~/components/collections/PostList.astro";
 
 <Section columns={1} class="mt-4 md:mt-12 mb-4 md:mb-12">
 <Prose>
@@ -37,11 +37,13 @@ Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequa
 
 </Prose>
 
-<RecentPosts columns={4} max={4} variant="image" />
+<PostList variant="card" max={4} columns={4} />
 
 <Prose>
 
-## That's all folks!
+## Posts categorised as Markdown
+
+<PostList variant="card" max={3} columns={3} category="Markdown" />
 
 </Prose>
 </Section>

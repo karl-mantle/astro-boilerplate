@@ -1,0 +1,67 @@
+---
+import type { MarkdownHeading } from "astro";
+import { type CollectionEntry, render } from "astro:content";
+import PostDetails from "~/components/collections/PostDetails.astro";
+import PostHero from "~/components/collections/PostHero.astro";
+import PostList from "~/components/collections/PostList.astro";
+import PostNavigation from "~/components/collections/PostNavigation.astro";
+import ShareLinks from "~/components/ui/ShareLinks.astro";
+import TocModal from "~/components/ui/toc/TocModal.astro";
+import TocToggle from "~/components/ui/toc/TocToggle.astro";
+
+interface Props {
+  entry: CollectionEntry<"posts">;
+  nextEntry: CollectionEntry<"posts"> | null;
+  prevEntry: CollectionEntry<"posts"> | null;
+  headings: MarkdownHeading[];
+}
+
+const { entry, prevEntry, nextEntry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+
+{headings && <TocToggle />}
+
+<TocModal headings={headings} />
+
+<article class="contain post-layout mt-18 mb-4 grid grid-cols-1 gap-4 md:mt-24 md:mb-8">
+  <PostHero
+    author={entry.data.author ?? "default"}
+    category={entry.data.category}
+    date={entry.data.pubDate}
+    description={entry.data.description}
+    heading={entry.data.title}
+    image={entry.data.image}
+  />
+
+  <div class="typography mb-4 px-4 font-serif md:mb-8">
+    <Content />
+  </div>
+
+  <footer class="grid grid-cols-1 gap-4 px-4">
+    <div class="flex justify-between">
+      <PostNavigation nextEntry={nextEntry} prevEntry={prevEntry} />
+      <ShareLinks
+        description="Share:"
+        display={["email", "facebook", "linkedin", "whatsapp"]}
+        title={entry.data.title}
+        url={Astro.url.toString()}
+      />
+    </div>
+
+    <PostDetails entry={entry} />
+  </footer>
+</article>
+
+<aside aria-labelledby="related-posts" class="contain mb-4 flex flex-col gap-4 md:mb-8">
+  <h2 id="related-posts">Related posts</h2>
+  <PostList
+    category={entry.data.category}
+    columns={3}
+    exclude={entry.data.slug}
+    max={3}
+    variant="card"
+  >
+    <p slot="empty">No other posts in this category yet.</p>
+  </PostList>
+</aside>

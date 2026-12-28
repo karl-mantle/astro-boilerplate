@@ -8,7 +8,6 @@ import HeadEnd from "~/components/measurement/HeadEnd.astro";
 import BodyStart from "~/components/measurement/BodyStart.astro";
 import SkipToMain from "~/components/ui/a11y/SkipToMain.astro";
 import Header from "~/components/header/Header.astro";
-import TocToggle from "~/components/ui/toc/TocToggle.astro";
 import ScrollToTop from "~/components/ui/a11y/ScrollToTop.astro";
 import Footer from "~/components/footer/Footer.astro";
 import SearchModal from "~/components/header/SearchModal.astro";
@@ -28,7 +27,7 @@ const { collection, description, entry, page, tableOfContents, title, type } = A
 
 const url = new URL(Astro.url.pathname, Astro.site);
 
-const schema = createSchema(type, url, entry, page);
+// const schema = createSchema(type, url, entry, page);
 
 const pagefindAttr = collection ? { "data-pagefind-filter": `collection:${collection}` } : {};
 ---
@@ -36,7 +35,7 @@ const pagefindAttr = collection ? { "data-pagefind-filter": `collection:${collec
 <!doctype html>
 <html lang={generalConfig.language}>
   <Head description={description} entry={entry} title={title}>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {/* <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} /> */}
     {
       type === "searchResultsPage" && (
         <script type="module" src="/astro-skeleton/pagefind/pagefind-ui.js" />
@@ -52,12 +51,7 @@ const pagefindAttr = collection ? { "data-pagefind-filter": `collection:${collec
     <BodyStart />
     <SkipToMain />
     <Header />
-    <main
-      id="main"
-      class:list={[type === "article" && "mx-auto max-w-3xl px-4"]}
-      data-pagefind-body
-    >
-      {tableOfContents && <TocToggle />}
+    <main id="main" data-pagefind-body>
       <slot />
     </main>
     <ScrollToTop />

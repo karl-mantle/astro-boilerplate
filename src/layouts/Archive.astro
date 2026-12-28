@@ -1,36 +1,40 @@
 ---
 import type { Page } from "astro";
 import type { HTMLAttributes } from "astro/types";
-import type { CollectionEntry } from "astro:content";
-import { collectionsConfig } from "~/site.config";
-import PostCard from "~/components/collections/PostCard.astro";
+import type { CollectionEntry, DataEntryMap } from "astro:content";
+import HeroSimple from "~/components/blocks/HeroSimple.astro";
+import PostListCard from "~/components/collections/PostListCard.astro";
 import Pagination from "~/components/ui/Pagination.astro";
 
-interface Props extends HTMLAttributes<"div"> {
+interface Props extends HTMLAttributes<"section"> {
+  collection: keyof DataEntryMap;
+  description: string;
+  heading: string;
   page: Page<CollectionEntry<"posts">>;
 }
 
-const { page, class: className } = Astro.props;
+const { description, heading, page, class: className } = Astro.props;
+
+const getLoading = (index: number) => (index < 3 ? "eager" : "lazy");
 ---
 
-<div class:list={["flex flex-col gap-4 md:gap-8", className]}>
-  <ol
-    class="grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-8"
-    aria-label="Posts, most recent first"
-  >
+<section class:list={["mb-4 flex flex-col gap-4 md:mb-8 md:gap-8", className]}>
+  <HeroSimple heading={heading} description={description} />
+
+  <ol class="contain grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
     {
-      page.data.map((post) => (
-        <PostCard
-          date={post.data.pubDate}
-          description={post.data.description}
-          heading={post.data.title}
-          href={`${import.meta.env.BASE_URL}${collectionsConfig.permalink_posts_entry}${post.data.slug}`}
-          image={post.data.image}
-          loading="eager"
+      page.data.map((entry, index) => (
+        <PostListCard
+          date={entry.data.pubDate}
+          description={entry.data.description}
+          heading={entry.data.title}
+          href={`/posts/${entry.data.slug}/`}
+          image={entry.data.image}
+          loading={getLoading(index)}
         />
       ))
     }
   </ol>
 
-  <Pagination page={page} aria-label="Posts archive pagination" />
-</div>
+  <Pagination page={page} />
+</section>

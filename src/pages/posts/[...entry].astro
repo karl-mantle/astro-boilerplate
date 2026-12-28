@@ -1,0 +1,32 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+import { getPosts } from "~/lib/collections/posts";
+import Base from "~/layouts/Base.astro";
+import Post from "~/layouts/Post.astro";
+
+type Props = {
+  entry: CollectionEntry<"posts">;
+  prevEntry: CollectionEntry<"posts"> | null;
+  nextEntry: CollectionEntry<"posts"> | null;
+};
+
+export async function getStaticPaths() {
+  const entries = await getPosts();
+  const entryCount = entries.length;
+  return entries.map((entry, index) => ({
+    params: { entry: entry.data.slug },
+    props: {
+      entry,
+      prevEntry: index + 1 < entryCount ? entries[index + 1] : null,
+      nextEntry: index > 0 ? entries[index - 1] : null,
+    },
+  }));
+}
+
+const { entry, prevEntry, nextEntry } = Astro.props;
+const { headings } = await render(entry);
+---
+
+<Base collection="posts" entry={entry} tableOfContents={headings} type="article">
+  <Post entry={entry} prevEntry={prevEntry} nextEntry={nextEntry} headings={headings} />
+</Base>

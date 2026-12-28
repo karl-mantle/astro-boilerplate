@@ -1,0 +1,33 @@
+---
+import type { GetStaticPathsOptions, Page } from "astro";
+import { type CollectionEntry } from "astro:content";
+import { siteOptions } from "~/site.config";
+import { getPosts } from "~/lib/collections/posts";
+import Base from "~/layouts/Base.astro";
+import Archive from "~/layouts/Archive.astro";
+
+interface Props {
+  page: Page<CollectionEntry<"posts">>;
+}
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const posts = await getPosts();
+  return paginate(posts, {
+    pageSize: siteOptions.pageSize,
+  });
+}
+
+const { page } = Astro.props;
+
+const title = `Posts Archive ${siteOptions.titleSeparator} Page ${page.currentPage}`;
+
+const metaDescription = "View all posts";
+
+const heading = "Posts Archive";
+
+const description = `Showing ${page.start + 1} to ${page.end + 1} of ${page.total} posts.`;
+---
+
+<Base description={metaDescription} page={page} title={title} type="collectionPage">
+  <Archive collection="posts" heading={heading} description={description} page={page} />
+</Base>
