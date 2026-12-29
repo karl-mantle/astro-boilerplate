@@ -5,11 +5,13 @@ export type PostTerm = {
   taxonomy: string;
 };
 
+export type Schema = "webpage" | "collectionPage" | "searchResultsPage" | "article";
+
 export type Metadata = {
   canonical?: string;
   description: string;
   noindex?: boolean;
-  schema: string;
+  schema: Schema;
   seoTitle?: string;
   title: string;
 };

@@ -33,7 +33,7 @@ export default defineConfig({
         ar: "هيكل Astro",
       },
       appleStatusBarStyle: "black-translucent",
-      themes: ["#000", "#fff"],
+      themes: ["#fafafa", "#0a0a0a"],
       background: "#fff",
       manifest: {
         start_url: env.SITE_URL ?? "http://localhost:4321",
