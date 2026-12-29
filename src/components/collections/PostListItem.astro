@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { slugify } from "~/lib/slugify";
+import { postsCategoryPath } from "~/lib/urls";
 import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 import FormattedDate from "~/components/ui/FormattedDate.astro";
 
@@ -22,7 +23,7 @@ const { category, date, description, heading, href } = Astro.props;
     <div class="flex items-baseline gap-1 text-sm font-medium">
       <FormattedDate date={date} />
       <span>|</span>
-      <ButtonText href={`/posts/category/${slugify(category)}`} label={category} />
+      <ButtonText href={postsCategoryPath(slugify(category))} label={category} />
     </div>
 
     <p>{description}</p>

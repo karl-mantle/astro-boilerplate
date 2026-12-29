@@ -9,28 +9,9 @@ export const siteOptions = {
 };
 
 export const generalConfig = {
-  // site identity
-  url: new URL("https://karl-mantle.github.io/"),
-  name: "astro-skeleton",
   short_name: "astro-skeleton",
-  title_separator: "~",
   description:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquam.",
-  logo: {
-    src: "/logo.webp",
-    height: 512,
-    width: 512,
-  },
-  ogImage: {
-    src: "/opengraph.webp",
-    height: 630,
-    width: 1200,
-  },
-  // datetime
-  language: "en-GB",
-  date_format: "j F Y",
-  copyrightYear: new Date().getFullYear(),
-  // footer options
   footer_description:
     "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquam.",
   footer_copyright: `${new Date().getFullYear()} (c) - Lorem ipsum dolor sit amet, consectetur adipiscing.`,
@@ -50,19 +31,6 @@ export const measurementConfig = {
   umami_id: "",
   umami_source: "",
   yandex_verification: "",
-};
-
-export const collectionsConfig = {
-  posts_per_page: 9,
-  permalink_posts: "collections/posts",
-  permalink_posts_entry: "collections/posts/entry/",
-  permalink_posts_category: "collections/posts/category/",
-  permalink_posts_tag: "collections/posts/tag/",
-  profiles_per_page: 6,
-  permalink_profiles: "collections/profiles",
-  permalink_profiles_entry: "collections/profiles/entry/",
-  permalink_profiles_category: "collections/profiles/category/",
-  permalink_profiles_tag: "collections/profiles/tag/",
 };
 
 export const imagesConfig = {
@@ -87,7 +55,7 @@ export const imagesConfig = {
 
 export const socialLinks = [
   {
-    href: "https://www.karlmantle.com",
+    href: "https://karlmantle.com",
     icon: "material-symbols:globe-uk-sharp",
     label: "Visit my website",
     show: true,
@@ -116,7 +84,7 @@ export const headerNavigation = [
   {
     id: "posts",
     parentId: "collections",
-    url: "/posts/",
+    url: "/posts",
     label: "Posts",
   },
   {
@@ -134,37 +102,37 @@ export const headerNavigation = [
   {
     id: "cta-banner",
     parentId: "banners",
-    url: "/components/banners/cta/",
+    url: "/components/banners/cta",
     label: "CTA banner",
   },
   {
     id: "default-banner",
     parentId: "banners",
-    url: "/components/banners/default/",
+    url: "/components/banners/default",
     label: "Default banner",
   },
   {
     id: "features-banner",
     parentId: "banners",
-    url: "/components/banners/features/",
+    url: "/components/banners/features",
     label: "Features banner",
   },
   {
     id: "floating-banner",
     parentId: "banners",
-    url: "/components/banners/floating/",
+    url: "/components/banners/floating",
     label: "Floating banner",
   },
   {
     id: "signposting-banner",
     parentId: "banners",
-    url: "/components/banners/signposting/",
+    url: "/components/banners/signposting",
     label: "Signposting banner",
   },
   {
     id: "sticky-banner",
     parentId: "banners",
-    url: "/components/banners/sticky/",
+    url: "/components/banners/sticky",
     label: "Sticky banner",
   },
   {
@@ -176,43 +144,43 @@ export const headerNavigation = [
   {
     id: "default-cards",
     parentId: "cards",
-    url: "/components/cards/default/",
+    url: "/components/cards/default",
     label: "Default",
   },
   {
     id: "clickable-cards",
     parentId: "cards",
-    url: "/components/cards/clickable/",
+    url: "/components/cards/clickable",
     label: "Clickable",
   },
   {
     id: "feature-cards",
     parentId: "cards",
-    url: "/components/cards/feature/",
+    url: "/components/cards/feature",
     label: "Feature",
   },
   {
     id: "image-cards",
     parentId: "cards",
-    url: "/components/cards/image/",
+    url: "/components/cards/image",
     label: "Image",
   },
   {
     id: "quote-cards",
     parentId: "cards",
-    url: "/components/cards/quote/",
+    url: "/components/cards/quote",
     label: "Quote",
   },
   {
     id: "review-cards",
     parentId: "cards",
-    url: "/components/cards/review/",
+    url: "/components/cards/review",
     label: "Review",
   },
   {
     id: "statistic-cards",
     parentId: "cards",
-    url: "/components/cards/statistic/",
+    url: "/components/cards/statistic",
     label: "Statistic",
   },
   {
@@ -224,19 +192,19 @@ export const headerNavigation = [
   {
     id: "default-hero",
     parentId: "heroes",
-    url: "/components/heroes/default/",
+    url: "/components/heroes/default",
     label: "Default",
   },
   {
     id: "split-background-hero",
     parentId: "heroes",
-    url: "/components/heroes/split-background/",
+    url: "/components/heroes/split-background",
     label: "Split Background",
   },
   {
     id: "full-background-hero",
     parentId: "heroes",
-    url: "/components/heroes/full-background/",
+    url: "/components/heroes/full-background",
     label: "Full Background",
   },
   {
@@ -248,13 +216,13 @@ export const headerNavigation = [
   {
     id: "leaflet-map",
     parentId: "interactive",
-    url: "/components/interactive/leaflet-map/",
+    url: "/components/interactive/leaflet-map",
     label: "Leaflet Map",
   },
   {
     id: "web3-form",
     parentId: "interactive",
-    url: "/components/interactive/web3-form/",
+    url: "/components/interactive/web3-form",
     label: "Web3 Form",
   },
   {
@@ -266,25 +234,25 @@ export const headerNavigation = [
   {
     id: "gallery-carousel",
     parentId: "media",
-    url: "/components/media/gallery-carousel/",
+    url: "/components/media/gallery-carousel",
     label: "Gallery Carousel",
   },
   {
     id: "vimeo-embed",
     parentId: "media",
-    url: "/components/media/vimeo-embed/",
+    url: "/components/media/vimeo-embed",
     label: "Vimeo Embed",
   },
   {
     id: "youtube=embed",
     parentId: "media",
-    url: "/components/media/youtube-embed/",
+    url: "/components/media/youtube-embed",
     label: "YouTube Embed",
   },
   {
     id: "ui",
     parentId: "components",
-    url: "/components/ui/",
+    url: "/components/ui",
     label: "UI",
   },
   {
@@ -296,25 +264,25 @@ export const headerNavigation = [
   {
     id: "sample-page-1",
     parentId: "sample-pages",
-    url: "/sample-pages/sample-page-1/",
+    url: "/sample-pages/sample-page-1",
     label: "Sample Page 1",
   },
   {
     id: "sample-page-2",
     parentId: "sample-pages",
-    url: "/sample-pages/sample-page-2/",
+    url: "/sample-pages/sample-page-2",
     label: "Sample Page 2",
   },
   {
     id: "sample-page-3",
     parentId: "sample-pages",
-    url: "/sample-pages/sample-page-3/",
+    url: "/sample-pages/sample-page-3",
     label: "Sample Page 3",
   },
   {
     id: "sample-page-4",
     parentId: "sample-pages",
-    url: "/sample-pages/sample-page-4/",
+    url: "/sample-pages/sample-page-4",
     label: "Sample Page 4",
   },
 ];
@@ -329,31 +297,31 @@ export const footerNavigation = [
   {
     id: "posts",
     parentId: "collections",
-    url: "/posts/",
+    url: "/posts",
     label: "Posts",
   },
   {
     id: "profiles",
     parentId: "collections",
-    url: "/profiles/",
+    url: "/profiles",
     label: "Profiles",
   },
   {
     id: "locations",
     parentId: "collections",
-    url: "/locations/",
+    url: "/locations",
     label: "Locations",
   },
   {
     id: "components",
     parentId: null,
-    url: "/components/",
+    url: "/components",
     label: "Components",
   },
   {
     id: "gallery",
     parentId: "components",
-    url: "/components/gallery/",
+    url: "/components/gallery",
     label: "Gallery",
   },
   {
@@ -365,13 +333,13 @@ export const footerNavigation = [
   {
     id: "contact-us",
     parentId: "sample-pages",
-    url: "/sample-pages/contact-us/",
+    url: "/sample-pages/contact-us",
     label: "Contact us",
   },
   {
     id: "faqs",
     parentId: "sample-pages",
-    url: "/sample-pages/faqs/",
+    url: "/sample-pages/faqs",
     label: "FAQs",
   },
 ];

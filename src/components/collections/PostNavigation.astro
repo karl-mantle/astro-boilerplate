@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import type { HTMLAttributes } from "astro/types";
+import { postsPath } from "~/lib/urls";
 import ButtonIcon from "~/components/ui/buttons/ButtonIcon.astro";
 
 interface Props extends HTMLAttributes<"nav"> {
@@ -15,7 +16,7 @@ const { nextEntry, prevEntry } = Astro.props;
   {
     prevEntry && (
       <ButtonIcon
-        href={`/posts/${prevEntry.data.slug}/`}
+        href={postsPath(prevEntry.data.slug)}
         label={`Previous post: ${prevEntry.data.title}`}
         icon="material-symbols:keyboard-arrow-left"
         iconSize={24}
@@ -26,7 +27,7 @@ const { nextEntry, prevEntry } = Astro.props;
   {
     nextEntry && (
       <ButtonIcon
-        href={`/posts/${nextEntry.data.slug}/`}
+        href={postsPath(nextEntry.data.slug)}
         label={`Next post: ${nextEntry.data.title}`}
         icon="material-symbols:keyboard-arrow-right"
         iconSize={24}

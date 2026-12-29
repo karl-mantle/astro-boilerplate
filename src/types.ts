@@ -6,7 +6,8 @@ export type PostTerm = {
 };
 
 export type Metadata = {
-  title: string;
+  canonical?: string;
   description: string;
   schema: string;
+  title: string;
 };

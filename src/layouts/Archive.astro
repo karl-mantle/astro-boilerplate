@@ -2,6 +2,7 @@
 import type { Page } from "astro";
 import type { HTMLAttributes } from "astro/types";
 import type { CollectionEntry, DataEntryMap } from "astro:content";
+import { postsPath } from "~/lib/urls";
 import HeroSimple from "~/components/blocks/HeroSimple.astro";
 import PostListCard from "~/components/collections/PostListCard.astro";
 import Pagination from "~/components/ui/Pagination.astro";
@@ -28,7 +29,7 @@ const getLoading = (index: number) => (index < 3 ? "eager" : "lazy");
           date={entry.data.pubDate}
           description={entry.data.description}
           heading={entry.data.title}
-          href={`/posts/${entry.data.slug}/`}
+          href={postsPath(entry.data.slug)}
           image={entry.data.image}
           loading={getLoading(index)}
         />

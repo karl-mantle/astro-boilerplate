@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { slugify } from "~/lib/slugify";
+import { postsTagPath } from "~/lib/urls";
 import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 
 interface Props extends HTMLAttributes<"ul"> {
@@ -15,7 +16,7 @@ const { tags } = Astro.props;
     tags.map((tag) => (
       <li>
         <ButtonText
-          href={`/posts/tag/${slugify(tag)}`}
+          href={postsTagPath(slugify(tag))}
           label={`#${tag.toLowerCase()}`}
           data-pagefind-filter={`tag:${tag.toLowerCase()}`}
         />

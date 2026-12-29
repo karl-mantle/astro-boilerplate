@@ -1,41 +1,41 @@
 ---
 import type { DataEntryMap } from "astro:content";
+import type { Metadata } from "~/types";
 import { siteOptions } from "~/site.config";
+import { siteUrl } from "~/lib/urls";
 import "~/styles/global.css";
 
 interface Props {
   entry?: DataEntryMap[keyof DataEntryMap][string];
-  metaDescription: string;
-  title: string;
-  url: URL;
+  metadata: Metadata;
 }
 
-const { entry, metaDescription, title, url } = Astro.props;
+const { entry, metadata } = Astro.props;
 
-const metaTitle = `${title} ${siteOptions.titleSeparator} ${siteOptions.name}`;
+const metaTitle = `${metadata.title} ${siteOptions.titleSeparator} ${siteOptions.name}`;
 
 const opengraphImage = entry?.data.image?.src.src ?? `${Astro.site}/opengraph.webp`;
 ---
 
 <head>
   <meta charset="utf-8" />
-  <title data-pagefind-meta="title">{title}</title>
+  <title data-pagefind-meta="title">{metaTitle}</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="title" content={metaTitle} />
-  <meta name="description" content={metaDescription} />
+  <meta name="description" content={metadata.description} />
   <meta name="generator" content={Astro.generator} />
-  <link rel="canonical" href={url} />
+  <link rel="canonical" href={siteUrl(metadata.canonical)} />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={url} />
+  <meta property="og:url" content={siteUrl(metadata.canonical)} />
   <meta property="og:title" content={metaTitle} />
-  <meta property="og:description" content={metaDescription} />
+  <meta property="og:description" content={metadata.description} />
   <meta property="og:image" content={opengraphImage} />
 
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content={url} />
+  <meta property="twitter:url" content={siteUrl(metadata.canonical)} />
   <meta property="twitter:title" content={metaTitle} />
-  <meta property="twitter:description" content={metaDescription} />
+  <meta property="twitter:description" content={metadata.description} />
   <meta property="twitter:image" content={opengraphImage} />
 
   <link

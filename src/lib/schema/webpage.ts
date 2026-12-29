@@ -1,15 +1,16 @@
 import type { CollectionEntry } from "astro:content";
 import type { Metadata } from "~/types";
 import { siteOptions } from "~/site.config";
+import { currentUrl } from "~/lib/urls";
 import { getCommonStructuredData } from "~/lib/schema/common";
 
 export function createWebpage(metadata: Metadata, url: URL, entry?: CollectionEntry<"pages">) {
   const { ids: commonIds, nodes: commonNodes } = getCommonStructuredData();
 
   const ids = {
-    webpage: `${url}#webpage`,
+    webpage: currentUrl(url, "#webpage"),
     /* breadcrumb: `${canonicalUrl}#breadcrumb`, */
-    primaryImage: `${url}#primary-image`,
+    primaryImage: currentUrl(url, "#primary-image"),
   };
 
   const pageImage = entry?.data.image

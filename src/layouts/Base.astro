@@ -2,8 +2,9 @@
 import type { Page } from "astro";
 import type { DataEntryMap } from "astro:content";
 import type { Metadata } from "~/types";
-import { generalConfig } from "~/site.config";
+import { siteOptions } from "~/site.config";
 import { createStructuredData } from "~/lib/schema";
+import { siteUrl } from "~/lib/urls";
 import Head from "~/components/head/Head.astro";
 import HeadEnd from "~/components/measurement/HeadEnd.astro";
 import BodyStart from "~/components/measurement/BodyStart.astro";
@@ -23,7 +24,7 @@ interface Props {
 
 const { metadata, collection, entry, page } = Astro.props;
 
-const url = new URL(Astro.url.pathname, Astro.site);
+const url = siteUrl(metadata.canonical ?? Astro.url.pathname);
 
 const structuredData = createStructuredData(metadata, url, entry, page);
 
@@ -31,8 +32,8 @@ const pagefindAttr = collection ? { "data-pagefind-filter": `collection:${collec
 ---
 
 <!doctype html>
-<html lang={generalConfig.language}>
-  <Head entry={entry} metaDescription={metadata.description} title={metadata.title} url={url}>
+<html lang={siteOptions.locale}>
+  <Head entry={entry} metadata={metadata}>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     {
       metadata.schema === "searchResultsPage" && (

@@ -2,18 +2,18 @@ import type { CollectionEntry } from "astro:content";
 import type { Metadata } from "~/types";
 import { siteOptions } from "~/site.config";
 import { slugify } from "~/lib/slugify";
+import { siteUrl, currentUrl } from "~/lib/urls";
 import { getCommonStructuredData } from "~/lib/schema/common";
-import astroConfig from "astro.config.mjs";
 
 export function createArticle(metadata: Metadata, url: URL, entry: CollectionEntry<"posts">) {
   const { ids: commonIds, nodes: commonNodes } = getCommonStructuredData();
 
   const ids = {
-    webpage: `${url}#webpage`,
-    article: `${url}#article`,
+    webpage: currentUrl(url, "#webpage"),
+    article: currentUrl(url, "#article"),
     /* breadcrumb: `${url}#breadcrumb`, */
-    primaryImage: `${url}#primaryimage`,
-    person: `${astroConfig.site}#author-${slugify(entry?.data.author ?? "unknown")}`,
+    primaryImage: `${siteUrl(metadata.canonical)}#primary-image`,
+    person: `${siteUrl()}#author-${slugify(entry?.data.author ?? "unknown")}`,
   };
 
   const articleImage = entry.data.image
@@ -44,7 +44,7 @@ export function createArticle(metadata: Metadata, url: URL, entry: CollectionEnt
         "@type": "WebPage",
         "@id": ids.webpage,
         inLanguage: siteOptions.locale,
-        url: url,
+        url: siteUrl(metadata.canonical),
         name: metadata.title,
         description: metadata.description,
         isPartOf: { "@id": commonIds.website },
@@ -68,7 +68,7 @@ export function createArticle(metadata: Metadata, url: URL, entry: CollectionEnt
         "@type": ["Article", "BlogPosting"],
         "@id": ids.article,
         inLanguage: siteOptions.locale,
-        url: url,
+        url: siteUrl(metadata.canonical),
         headline: entry.data.title,
         description: entry.data.description,
         articleSection: entry.data.category,

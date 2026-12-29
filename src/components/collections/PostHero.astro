@@ -4,6 +4,7 @@ import type { HTMLAttributes } from "astro/types";
 import { Picture } from "astro:assets";
 import { imagesConfig } from "~/site.config";
 import { slugify } from "~/lib/slugify";
+import { postsCategoryPath } from "~/lib/urls";
 import FormattedDate from "~/components/ui/FormattedDate.astro";
 import PostAuthor from "~/components/collections/PostAuthor.astro";
 import ButtonText from "~/components/ui/buttons/ButtonText.astro";
@@ -47,7 +48,7 @@ const { author, category, date, heading, image } = Astro.props;
         <FormattedDate class="self-center" date={date} />
         <span>|</span>
         <ButtonText
-          href={`/posts/category/${slugify(category)}`}
+          href={postsCategoryPath(slugify(category))}
           label={category}
           data-pagefind-filter={`category:${category}`}
         />

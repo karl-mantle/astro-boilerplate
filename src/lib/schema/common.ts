@@ -1,12 +1,12 @@
 import { siteOptions, socialLinks } from "~/site.config";
-import astroConfig from "astro.config.mjs";
+import { siteUrl } from "~/lib/urls";
 
 export function getCommonStructuredData() {
   const ids = {
-    website: `${astroConfig.site}#website`,
-    organization: `${astroConfig.site}#organization`,
-    logo: `${astroConfig.site}#logo`,
-    ogImage: `${astroConfig.site}#og-image`,
+    website: siteUrl("#website"),
+    organization: siteUrl("#organization"),
+    logo: siteUrl("#logo"),
+    ogImage: siteUrl("#og-image"),
   };
 
   const nodes = [
@@ -14,7 +14,7 @@ export function getCommonStructuredData() {
       "@type": "WebSite",
       "@id": ids.website,
       inLanguage: siteOptions.locale,
-      url: astroConfig.site,
+      url: siteUrl,
       name: siteOptions.name,
       description: siteOptions.siteDescription,
       publisher: { "@id": ids.organization },
@@ -23,7 +23,7 @@ export function getCommonStructuredData() {
           "@type": "SearchAction",
           target: {
             "@type": "EntryPoint",
-            urlTemplate: `${astroConfig.site}/search?q={search_term_string}`,
+            urlTemplate: siteUrl("search?q={search_term_string}"),
           },
           "query-input": {
             "@type": "PropertyValueSpecification",
@@ -39,12 +39,12 @@ export function getCommonStructuredData() {
       "@type": "Organization",
       "@id": ids.organization,
       name: siteOptions.name,
-      url: astroConfig.site,
+      url: siteUrl,
       logo: {
         "@type": "ImageObject",
         "@id": ids.logo,
-        url: `${astroConfig.site}/logo.webp`,
-        contentUrl: `${astroConfig.site}/logo.webp`,
+        url: siteUrl("logo.webp"),
+        contentUrl: siteUrl("logo.webp"),
         width: 512,
         height: 512,
         inLanguage: siteOptions.locale,
@@ -59,8 +59,8 @@ export function getCommonStructuredData() {
       "@type": "ImageObject",
       "@id": ids.ogImage,
       inLanguage: siteOptions.locale,
-      url: `${astroConfig.site}/opengraph.webp`,
-      contentUrl: `${astroConfig.site}/opengraph.webp`,
+      url: siteUrl("opengraph.webp"),
+      contentUrl: siteUrl("opengraph.webp"),
       width: 1200,
       height: 630,
       caption: `${siteOptions.name} opengraph image`,

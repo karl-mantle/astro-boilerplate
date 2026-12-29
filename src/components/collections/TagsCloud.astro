@@ -1,5 +1,6 @@
 ---
 import type { HTMLAttributes } from "astro/types";
+import { postsTagPath } from "~/lib/urls";
 import { countTags } from "~/lib/collections/posts";
 import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 
@@ -32,7 +33,7 @@ function getTagSize(count?: number): string {
       <li>
         <ButtonText
           style={`font-size: ${getTagSize(tag.count)}`}
-          href={`/posts/tag/${tag.slug}`}
+          href={postsTagPath(tag.slug)}
           label={`#${tag.label.toLowerCase()}`}
         />
       </li>

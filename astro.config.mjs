@@ -1,7 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import { loadEnv } from "vite";
-import { generalConfig } from "./src/site.config";
+import { siteOptions } from "./src/site.config";
 import favicons from "astro-favicons";
 import icon from "astro-icon";
 import mdx from "@astrojs/mdx";
@@ -17,8 +17,7 @@ export default defineConfig({
   site: env.SITE_URL ?? "http://localhost:4321",
   integrations: [
     favicons({
-      // ! install original astro-favicons if using standard domain, if using base e.g. GitHub Pages use fork
-      name: `${generalConfig.name}`,
+      name: siteOptions.name,
       name_localized: {
         "zh-CN": "Astro 骨架模板",
         ar: {
@@ -27,7 +26,7 @@ export default defineConfig({
           lang: "ar",
         },
       },
-      short_name: `${generalConfig.short_name}`,
+      short_name: siteOptions.shortName,
       short_name_localized: {
         "zh-CN": "骨架模板",
         ar: "هيكل Astro",
@@ -36,7 +35,7 @@ export default defineConfig({
       themes: ["#000", "#fff"],
       background: "#fff",
       manifest: {
-        start_url: "https://karl-mantle.github.io/astro-skeleton",
+        start_url: env.SITE_URL ?? "http://localhost:4321",
         orientation: "any",
         display: "standalone",
         display_override: ["window-controls-overlay", "minimal-ui"],
@@ -58,7 +57,6 @@ export default defineConfig({
         images: true,
         files: true,
         html: true,
-        assetsPrefix: "/astro-skeleton",
       },
       version: "1.0.0",
     }),

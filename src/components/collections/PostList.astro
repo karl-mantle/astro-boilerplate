@@ -1,6 +1,7 @@
 ---
 import type { HTMLAttributes } from "astro/types";
 import { queryPosts, type PostsQuery } from "~/lib/collections/posts";
+import { postsPath } from "~/lib/urls";
 import PostListCard from "~/components/collections/PostListCard.astro";
 import PostListItem from "~/components/collections/PostListItem.astro";
 import PostListPreview from "~/components/collections/PostListPreview.astro";
@@ -42,7 +43,7 @@ const getLoading = (index: number) => (index < columns ? loading : "lazy");
     >
       {entries.map((entry, index) => {
         const { category, description, image, pubDate, slug, title, updatedDate } = entry.data;
-        const href = `/posts/${slug}/`;
+        const href = postsPath(slug);
 
         switch (variant) {
           case "item":

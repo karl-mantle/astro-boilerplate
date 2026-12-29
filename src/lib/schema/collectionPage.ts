@@ -1,8 +1,8 @@
 import type { Page } from "astro";
 import type { Metadata } from "~/types";
 import { siteOptions } from "~/site.config";
+import { siteUrl, postsPath } from "~/lib/urls";
 import { getCommonStructuredData } from "~/lib/schema/common";
-import astroConfig from "astro.config.mjs";
 
 export function createCollectionPage(metadata: Metadata, url: URL, page?: Page) {
   const { ids: commonIds, nodes: commonNodes } = getCommonStructuredData();
@@ -50,7 +50,7 @@ export function createCollectionPage(metadata: Metadata, url: URL, page?: Page) 
           ? page.data.map((p, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              url: `${astroConfig.site}/posts/${p.data.slug}/`,
+              url: siteUrl(postsPath(p.data.slug)),
               name: p.data.title,
             }))
           : undefined,

@@ -5,6 +5,7 @@ import type { RenderedContent } from "astro:content";
 import { Picture } from "astro:assets";
 import { imagesConfig } from "~/site.config";
 import { slugify } from "~/lib/slugify";
+import { postsCategoryPath } from "~/lib/urls";
 import truncate from "truncate-html";
 import ButtonText from "~/components/ui/buttons/ButtonText.astro";
 import FormattedDate from "~/components/ui/FormattedDate.astro";
@@ -45,7 +46,7 @@ const { category, content, date, heading, href, image, loading } = Astro.props;
   <div class="flex items-baseline gap-1 text-sm font-medium">
     <FormattedDate class="self-center" date={date} />
     <span>|</span>
-    <ButtonText href={`/posts/category/${slugify(category)}`} label={category} />
+    <ButtonText href={postsCategoryPath(slugify(category))} label={category} />
   </div>
 
   <article
