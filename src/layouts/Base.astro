@@ -33,7 +33,7 @@ const pagefindAttr = collection ? { "data-pagefind-filter": `collection:${collec
 
 <!doctype html>
 <html lang={siteOptions.locale}>
-  <Head entry={entry} metadata={metadata}>
+  <Head entry={entry} metadata={metadata} url={url}>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     {
       metadata.schema === "searchResultsPage" && (

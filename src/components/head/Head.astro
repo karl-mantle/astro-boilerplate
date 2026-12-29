@@ -8,13 +8,14 @@ import "~/styles/global.css";
 interface Props {
   entry?: DataEntryMap[keyof DataEntryMap][string];
   metadata: Metadata;
+  url: URL;
 }
 
-const { entry, metadata } = Astro.props;
+const { entry, metadata, url } = Astro.props;
 
 const metaTitle = `${metadata.title} ${siteOptions.titleSeparator} ${siteOptions.name}`;
 
-const opengraphImage = entry?.data.image?.src.src ?? `${Astro.site}/opengraph.webp`;
+const opengraphImage = siteUrl(entry?.data.image?.src.src ?? "opengraph.webp");
 ---
 
 <head>
@@ -24,16 +25,16 @@ const opengraphImage = entry?.data.image?.src.src ?? `${Astro.site}/opengraph.we
   <meta name="title" content={metaTitle} />
   <meta name="description" content={metadata.description} />
   <meta name="generator" content={Astro.generator} />
-  <link rel="canonical" href={siteUrl(metadata.canonical)} />
+  <link rel="canonical" href={url} />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={siteUrl(metadata.canonical)} />
+  <meta property="og:url" content={url} />
   <meta property="og:title" content={metaTitle} />
   <meta property="og:description" content={metadata.description} />
   <meta property="og:image" content={opengraphImage} />
 
   <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content={siteUrl(metadata.canonical)} />
+  <meta property="twitter:url" content={url} />
   <meta property="twitter:title" content={metaTitle} />
   <meta property="twitter:description" content={metadata.description} />
   <meta property="twitter:image" content={opengraphImage} />
@@ -42,7 +43,7 @@ const opengraphImage = entry?.data.image?.src.src ?? `${Astro.site}/opengraph.we
     rel="alternate"
     type="application/rss+xml"
     title=`${siteOptions.name}`
-    href={new URL("rss.xml", Astro.site)}
+    href={siteUrl("rss.xml")}
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -12,8 +12,8 @@ export function createArticle(metadata: Metadata, url: URL, entry: CollectionEnt
     webpage: currentUrl(url, "#webpage"),
     article: currentUrl(url, "#article"),
     /* breadcrumb: `${url}#breadcrumb`, */
-    primaryImage: `${siteUrl(metadata.canonical)}#primary-image`,
-    person: `${siteUrl()}#author-${slugify(entry?.data.author ?? "unknown")}`,
+    primaryImage: currentUrl(url, "#primary-image"),
+    person: `${siteUrl()}#author-${slugify(entry.data.author ?? "unknown")}`,
   };
 
   const articleImage = entry.data.image
@@ -21,8 +21,8 @@ export function createArticle(metadata: Metadata, url: URL, entry: CollectionEnt
         "@type": "ImageObject",
         "@id": ids.primaryImage,
         inLanguage: siteOptions.locale,
-        url: entry.data.image.src.src,
-        contentUrl: entry.data.image.src.src,
+        url: siteUrl(entry.data.image.src.src),
+        contentUrl: siteUrl(entry.data.image.src.src),
         width: entry.data.image.src.width,
         height: entry.data.image.src.height,
         caption: entry.data.image.alt,
@@ -37,14 +37,14 @@ export function createArticle(metadata: Metadata, url: URL, entry: CollectionEnt
       {
         "@type": "Person",
         "@id": ids.person,
-        name: entry?.data.author ?? "Unknown author",
+        name: entry.data.author ?? "Unknown author",
       },
 
       {
         "@type": "WebPage",
         "@id": ids.webpage,
         inLanguage: siteOptions.locale,
-        url: siteUrl(metadata.canonical),
+        url: url,
         name: metadata.title,
         description: metadata.description,
         isPartOf: { "@id": commonIds.website },
@@ -68,7 +68,7 @@ export function createArticle(metadata: Metadata, url: URL, entry: CollectionEnt
         "@type": ["Article", "BlogPosting"],
         "@id": ids.article,
         inLanguage: siteOptions.locale,
-        url: siteUrl(metadata.canonical),
+        url: url,
         headline: entry.data.title,
         description: entry.data.description,
         articleSection: entry.data.category,

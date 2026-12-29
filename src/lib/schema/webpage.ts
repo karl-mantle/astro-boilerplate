@@ -1,7 +1,7 @@
 import type { CollectionEntry } from "astro:content";
 import type { Metadata } from "~/types";
 import { siteOptions } from "~/site.config";
-import { currentUrl } from "~/lib/urls";
+import { siteUrl, currentUrl } from "~/lib/urls";
 import { getCommonStructuredData } from "~/lib/schema/common";
 
 export function createWebpage(metadata: Metadata, url: URL, entry?: CollectionEntry<"pages">) {
@@ -18,8 +18,8 @@ export function createWebpage(metadata: Metadata, url: URL, entry?: CollectionEn
         "@type": "ImageObject",
         "@id": ids.primaryImage,
         inLanguage: siteOptions.locale,
-        url: entry.data.image.src.src,
-        contentUrl: entry.data.image.src.src,
+        url: siteUrl(entry.data.image.src.src),
+        contentUrl: siteUrl(entry.data.image.src.src),
         caption: entry.data.image.alt,
         width: entry.data.image.src.width,
         height: entry.data.image.src.height,

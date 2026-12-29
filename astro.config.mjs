@@ -15,6 +15,7 @@ const env = loadEnv(process.env.NODE_ENV ?? "development", process.cwd(), "");
 // https://astro.build/config
 export default defineConfig({
   site: env.SITE_URL ?? "http://localhost:4321",
+  trailingSlash: "always",
   integrations: [
     favicons({
       name: siteOptions.name,

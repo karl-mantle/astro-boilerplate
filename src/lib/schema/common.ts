@@ -14,7 +14,7 @@ export function getCommonStructuredData() {
       "@type": "WebSite",
       "@id": ids.website,
       inLanguage: siteOptions.locale,
-      url: siteUrl,
+      url: siteUrl(),
       name: siteOptions.name,
       description: siteOptions.siteDescription,
       publisher: { "@id": ids.organization },
@@ -39,7 +39,7 @@ export function getCommonStructuredData() {
       "@type": "Organization",
       "@id": ids.organization,
       name: siteOptions.name,
-      url: siteUrl,
+      url: siteUrl(),
       logo: {
         "@type": "ImageObject",
         "@id": ids.logo,
