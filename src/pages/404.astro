@@ -1,16 +1,34 @@
 ---
-import { getEntry, render } from "astro:content";
 import Base from "~/layouts/Base.astro";
-
-const entry = await getEntry("pages", "404");
-
-if (!entry) {
-  throw new Error("404 entry not found in 'pages' collection");
-}
-
-const { Content } = await render(entry);
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
+import ButtonPrimary from "~/components/ui/buttons/ButtonPrimary.astro";
 ---
 
-<Base entry={entry} type="webpage">
-  <Content />
+<Base
+  metadata={{
+    description: "Error 404: The page you're looking for doesn't exist or has been moved.",
+    schema: "webpage",
+    title: "404 Page not found",
+  }}
+>
+  <Section columns={1} class="mt-20 mb-4 md:mb-12">
+    <Prose>
+      <h1>404 - Page not found</h1>
+
+      <p>
+        Oops! That page doesn't exist. It might've been moved, renamed, or just never existed at
+        all.
+      </p>
+
+      <ButtonPrimary
+        class="mt-4"
+        label="Return home"
+        href="/astro-skeleton/"
+        icon="material-symbols:arrow-left-alt"
+        iconReverse={true}
+        iconSize={18}
+      />
+    </Prose>
+  </Section>
 </Base>

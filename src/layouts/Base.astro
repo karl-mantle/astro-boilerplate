@@ -1,8 +1,9 @@
 ---
-import type { MarkdownHeading, Page } from "astro";
+import type { Page } from "astro";
 import type { DataEntryMap } from "astro:content";
+import type { Metadata } from "~/types";
 import { generalConfig } from "~/site.config";
-import { createSchema } from "~/lib/schema";
+import { createStructuredData } from "~/lib/schema";
 import Head from "~/components/head/Head.astro";
 import HeadEnd from "~/components/measurement/HeadEnd.astro";
 import BodyStart from "~/components/measurement/BodyStart.astro";
@@ -14,30 +15,27 @@ import SearchModal from "~/components/header/SearchModal.astro";
 import BodyEnd from "~/components/measurement/BodyEnd.astro";
 
 interface Props {
+  metadata: Metadata;
   collection?: keyof DataEntryMap;
-  description?: string;
-  entry: DataEntryMap[keyof DataEntryMap][string];
+  entry?: DataEntryMap[keyof DataEntryMap][string];
   page?: Page;
-  tableOfContents?: MarkdownHeading[];
-  title?: string;
-  type: string;
 }
 
-const { collection, description, entry, page, tableOfContents, title, type } = Astro.props;
+const { metadata, collection, entry, page } = Astro.props;
 
 const url = new URL(Astro.url.pathname, Astro.site);
 
-// const schema = createSchema(type, url, entry, page);
+const structuredData = createStructuredData(metadata, url, entry, page);
 
 const pagefindAttr = collection ? { "data-pagefind-filter": `collection:${collection}` } : {};
 ---
 
 <!doctype html>
 <html lang={generalConfig.language}>
-  <Head description={description} entry={entry} title={title}>
-    {/* <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} /> */}
+  <Head entry={entry} metaDescription={metadata.description} title={metadata.title} url={url}>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     {
-      type === "searchResultsPage" && (
+      metadata.schema === "searchResultsPage" && (
         <script type="module" src="/astro-skeleton/pagefind/pagefind-ui.js" />
       )
     }

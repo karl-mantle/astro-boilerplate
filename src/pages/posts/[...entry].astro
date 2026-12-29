@@ -27,6 +27,14 @@ const { entry, prevEntry, nextEntry } = Astro.props;
 const { headings } = await render(entry);
 ---
 
-<Base collection="posts" entry={entry} tableOfContents={headings} type="article">
+<Base
+  metadata={{
+    description: entry.data.description,
+    schema: "article",
+    title: entry.data.title,
+  }}
+  collection="posts"
+  entry={entry}
+>
   <Post entry={entry} prevEntry={prevEntry} nextEntry={nextEntry} headings={headings} />
 </Base>

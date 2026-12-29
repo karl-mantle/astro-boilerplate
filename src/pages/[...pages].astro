@@ -1,20 +1,16 @@
 ---
-import { type CollectionEntry, getEntry, render } from "astro:content";
+import { type CollectionEntry, render } from "astro:content";
 import { getPages } from "~/lib/collections/pages";
 import Base from "~/layouts/Base.astro";
 
-type Props = {
-  entry?: CollectionEntry<"pages">;
-};
+interface Props {
+  entry: CollectionEntry<"pages">;
+}
 
 export async function getStaticPaths() {
   const entries = await getPages();
 
-  /* filter out _core pages */
-  const excludedSlugs = new Set(["index", "404", "search", "posts", "posts-terms"]);
-  const filtered = entries.filter((entry) => !excludedSlugs.has(entry.data.slug));
-
-  return filtered.map((entry) => ({
+  return entries.map((entry) => ({
     params: { pages: entry.data.slug },
     props: { entry },
   }));
@@ -22,19 +18,17 @@ export async function getStaticPaths() {
 
 let { entry } = Astro.props;
 
-/* 404 res */
-if (!entry) {
-  Astro.response.status = 404;
-  entry = await getEntry("pages", "404");
-
-  if (!entry) {
-    throw new Error("404 entry not found in 'pages' collection");
-  }
-}
-
 const { Content } = await render(entry);
 ---
 
-<Base collection="pages" entry={entry} type="webpage">
+<Base
+  metadata={{
+    description: entry.data.description,
+    schema: "webpage",
+    title: entry.data.title,
+  }}
+  collection="pages"
+  entry={entry}
+>
   <Content />
 </Base>

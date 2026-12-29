@@ -1,16 +1,51 @@
 ---
-import { getEntry, render } from "astro:content";
 import Base from "~/layouts/Base.astro";
-
-const entry = await getEntry("pages", "index");
-
-if (!entry) {
-  throw new Error("Index entry not found in 'pages' collection");
-}
-
-const { Content } = await render(entry);
+import Section from "~/components/blocks/Section.astro";
+import Prose from "~/components/blocks/Prose.astro";
+import PostList from "~/components/collections/PostList.astro";
+import HeroMediaBg from "~/components/blocks/HeroMediaBg.astro";
+import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 ---
 
-<Base entry={entry} type="webpage">
-  <Content />
+<Base
+  metadata={{
+    description:
+      "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    schema: "webpage",
+    title: "Home",
+  }}
+>
+  <HeroMediaBg
+    heading="Netus et malesuada fames ac turpis egestas"
+    description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium."
+    image={{ src: PreviewImage, alt: "" }}
+    video={{ player: "vimeo", src: "https://vimeo.com/907827754" }}
+    layout={{
+      height: "default",
+    }}
+  />
+
+  <Section columns={1} class="mt-4 mb-4 md:mt-12 md:mb-12">
+    <Prose>
+      <h1>astro-skeleton</h1>
+
+      <p>
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+        labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+        laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+
+      <h2>Latest posts</h2>
+
+      <p>Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    </Prose>
+
+    <PostList variant="card" max={4} columns={4} />
+
+    <Prose>
+      <h2>Posts categorised as Markdown</h2>
+
+      <PostList variant="card" max={3} columns={3} category="Markdown" />
+    </Prose>
+  </Section>
 </Base>

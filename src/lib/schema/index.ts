@@ -1,34 +1,35 @@
 import type { Page } from "astro";
 import type { CollectionEntry, DataEntryMap } from "astro:content";
+import type { Metadata } from "~/types";
 import { createWebpage } from "~/lib/schema/webpage";
 import { createCollectionPage } from "~/lib/schema/collectionPage";
 import { createSearchResultPage } from "~/lib/schema/searchResultsPage";
 import { createArticle } from "~/lib/schema/article";
 
-export function createSchema(
-  type: string,
+export function createStructuredData(
+  metadata: Metadata,
   url: URL,
-  entry: DataEntryMap[keyof DataEntryMap][string],
+  entry?: DataEntryMap[keyof DataEntryMap][string],
   page?: Page,
 ) {
-  let schema;
-  switch (type) {
+  let structuredData;
+  switch (metadata.schema) {
     case "webpage":
-      schema = createWebpage(url, entry as CollectionEntry<"pages">);
+      structuredData = createWebpage(metadata, url, entry as CollectionEntry<"pages">);
       break;
     case "collectionPage":
-      schema = createCollectionPage(url, entry as CollectionEntry<"pages">, page);
+      structuredData = createCollectionPage(metadata, url, page);
       break;
     case "searchResultsPage":
-      schema = createSearchResultPage(url);
+      structuredData = createSearchResultPage(metadata, url);
       break;
     case "article":
-      schema = createArticle(url, entry as CollectionEntry<"posts">);
+      structuredData = createArticle(metadata, url, entry as CollectionEntry<"posts">);
       break;
     default:
       break;
   }
-  return schema;
+  return structuredData;
 }
 
-export default { createSchema };
+export default { createStructuredData };

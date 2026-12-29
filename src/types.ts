@@ -4,3 +4,9 @@ export type PostTerm = {
   slug: string;
   taxonomy: string;
 };
+
+export type Metadata = {
+  title: string;
+  description: string;
+  schema: string;
+};

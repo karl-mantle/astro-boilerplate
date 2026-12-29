@@ -1,16 +1,16 @@
 import type { Page } from "astro";
-import type { CollectionEntry } from "astro:content";
-import { cleanUrl, getCommonStructuredData } from "~/lib/schema/common";
-import { collectionsConfig, generalConfig } from "~/site.config";
+import type { Metadata } from "~/types";
+import { siteOptions } from "~/site.config";
+import { getCommonStructuredData } from "~/lib/schema/common";
+import astroConfig from "astro.config.mjs";
 
-export function createCollectionPage(url: URL, entry: CollectionEntry<"pages">, page?: Page) {
+export function createCollectionPage(metadata: Metadata, url: URL, page?: Page) {
   const { ids: commonIds, nodes: commonNodes } = getCommonStructuredData();
-  const canonicalUrl = cleanUrl(url);
 
   const ids = {
-    webpage: `${canonicalUrl}#webpage`,
-    /* breadcrumb: `${canonicalUrl}#breadcrumb`, */
-    itemList: `${canonicalUrl}#item-list`,
+    webpage: `${url}#webpage`,
+    /* breadcrumb: `${url}#breadcrumb`, */
+    itemList: `${url}#item-list`,
   };
 
   return {
@@ -21,10 +21,10 @@ export function createCollectionPage(url: URL, entry: CollectionEntry<"pages">, 
       {
         "@type": "CollectionPage",
         "@id": ids.webpage,
-        inLanguage: generalConfig.language,
-        url: canonicalUrl,
-        name: entry.data.title,
-        description: entry.data.description,
+        inLanguage: siteOptions.locale,
+        url: url,
+        name: metadata.title,
+        description: metadata.description,
         isPartOf: { "@id": commonIds.website },
         /* breadcrumb: { "@id": ids.breadcrumb }, */
         primaryImageOfPage: { "@id": commonIds.ogImage },
@@ -44,17 +44,13 @@ export function createCollectionPage(url: URL, entry: CollectionEntry<"pages">, 
       {
         "@type": "ItemList",
         "@id": ids.itemList,
-        name: `${entry.data.title} page ${page?.currentPage}`,
+        name: metadata.title,
         numberOfItems: page ? page.data.length : undefined,
         itemListElement: page
           ? page.data.map((p, i) => ({
               "@type": "ListItem",
               position: i + 1,
-              url: cleanUrl(
-                new URL(
-                  `${generalConfig.url}${collectionsConfig.permalink_posts_entry}${p.data.slug}`,
-                ),
-              ),
+              url: `${astroConfig.site}/posts/${p.data.slug}/`,
               name: p.data.title,
             }))
           : undefined,

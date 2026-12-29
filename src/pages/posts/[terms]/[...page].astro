@@ -63,6 +63,13 @@ const heading = term.taxonomy === "category" ? `Category: ${term.label}` : `Tag:
 const description = `Showing ${page.start + 1} to ${page.end + 1} of ${page.total} posts.`;
 ---
 
-<Base description={metaDescription} page={page} title={title} type="collectionPage">
+<Base
+  metadata={{
+    description: metaDescription,
+    schema: "collectionPage",
+    title: title,
+  }}
+  page={page}
+>
   <Archive collection="posts" description={description} heading={heading} page={page} />
 </Base>

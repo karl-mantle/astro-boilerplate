@@ -1,26 +1,26 @@
 import type { CollectionEntry } from "astro:content";
-import { generalConfig } from "~/site.config";
+import type { Metadata } from "~/types";
+import { siteOptions } from "~/site.config";
 import { slugify } from "~/lib/slugify";
-import { cleanUrl, getCommonStructuredData } from "~/lib/schema/common";
+import { getCommonStructuredData } from "~/lib/schema/common";
+import astroConfig from "astro.config.mjs";
 
-export function createArticle(url: URL, entry: CollectionEntry<"posts">) {
+export function createArticle(metadata: Metadata, url: URL, entry: CollectionEntry<"posts">) {
   const { ids: commonIds, nodes: commonNodes } = getCommonStructuredData();
 
-  const canonicalUrl = cleanUrl(url);
-
   const ids = {
-    webpage: `${canonicalUrl}#webpage`,
-    article: `${canonicalUrl}#article`,
-    /* breadcrumb: `${canonicalUrl}#breadcrumb`, */
-    primaryImage: `${canonicalUrl}#primaryimage`,
-    person: `${generalConfig.url}#author-${slugify(entry.data.author ?? "unknown")}`,
+    webpage: `${url}#webpage`,
+    article: `${url}#article`,
+    /* breadcrumb: `${url}#breadcrumb`, */
+    primaryImage: `${url}#primaryimage`,
+    person: `${astroConfig.site}#author-${slugify(entry?.data.author ?? "unknown")}`,
   };
 
   const articleImage = entry.data.image
     ? {
         "@type": "ImageObject",
         "@id": ids.primaryImage,
-        inLanguage: generalConfig.language,
+        inLanguage: siteOptions.locale,
         url: entry.data.image.src.src,
         contentUrl: entry.data.image.src.src,
         width: entry.data.image.src.width,
@@ -37,16 +37,16 @@ export function createArticle(url: URL, entry: CollectionEntry<"posts">) {
       {
         "@type": "Person",
         "@id": ids.person,
-        name: entry.data.author ?? "Unknown author",
+        name: entry?.data.author ?? "Unknown author",
       },
 
       {
         "@type": "WebPage",
         "@id": ids.webpage,
-        inLanguage: generalConfig.language,
-        url: canonicalUrl,
-        name: entry.data.title,
-        description: entry.data.description,
+        inLanguage: siteOptions.locale,
+        url: url,
+        name: metadata.title,
+        description: metadata.description,
         isPartOf: { "@id": commonIds.website },
         /* breadcrumb: { "@id": ids.breadcrumb }, */
         primaryImageOfPage: articleImage
@@ -67,8 +67,8 @@ export function createArticle(url: URL, entry: CollectionEntry<"posts">) {
       {
         "@type": ["Article", "BlogPosting"],
         "@id": ids.article,
-        inLanguage: generalConfig.language,
-        url: canonicalUrl,
+        inLanguage: siteOptions.locale,
+        url: url,
         headline: entry.data.title,
         description: entry.data.description,
         articleSection: entry.data.category,
