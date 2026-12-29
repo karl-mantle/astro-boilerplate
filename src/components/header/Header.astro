@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { generalConfig } from "~/site.config";
+import { siteOptions } from "~/site.config";
 import HeaderNav3Levels from "~/components/header/HeaderNav3Levels.astro";
 import NavToggle from "~/components/header/NavToggle.astro";
 import SearchToggle from "~/components/header/SearchToggle.astro";
@@ -18,7 +18,7 @@ import SiteLogo from "~/assets/svg/logo-1-1.svg";
       <Image class="aspect-square w-8 object-contain" src={SiteLogo} alt="" format="svg" />
       <span
         class="group-hover/logo:border-base-900 hidden border-b-2 border-transparent transition-colors duration-300 group-focus-visible/logo:text-black md:block dark:group-hover/logo:border-white"
-        >{generalConfig.short_name}</span
+        >{siteOptions.shortName}</span
       >
     </a>
 

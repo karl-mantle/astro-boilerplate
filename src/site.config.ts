@@ -8,15 +8,6 @@ export const siteOptions = {
   titleSeparator: "~",
 };
 
-export const generalConfig = {
-  short_name: "astro-skeleton",
-  description:
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquam.",
-  footer_description:
-    "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquam.",
-  footer_copyright: `${new Date().getFullYear()} (c) - Lorem ipsum dolor sit amet, consectetur adipiscing.`,
-};
-
 export const measurementConfig = {
   partytown: false,
   baidu_verification: "",
