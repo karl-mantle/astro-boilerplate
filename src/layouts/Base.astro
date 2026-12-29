@@ -3,44 +3,35 @@ import type { Page } from "astro";
 import type { DataEntryMap } from "astro:content";
 import type { Metadata } from "~/types";
 import { siteOptions } from "~/site.config";
-import { createStructuredData } from "~/lib/schema";
 import { siteUrl } from "~/lib/urls";
+import BodyEnd from "~/components/measurement/BodyEnd.astro";
+import BodyStart from "~/components/measurement/BodyStart.astro";
+import Footer from "~/components/footer/Footer.astro";
 import Head from "~/components/head/Head.astro";
 import HeadEnd from "~/components/measurement/HeadEnd.astro";
-import BodyStart from "~/components/measurement/BodyStart.astro";
-import SkipToMain from "~/components/ui/a11y/SkipToMain.astro";
 import Header from "~/components/header/Header.astro";
 import ScrollToTop from "~/components/ui/a11y/ScrollToTop.astro";
-import Footer from "~/components/footer/Footer.astro";
 import SearchModal from "~/components/header/SearchModal.astro";
-import BodyEnd from "~/components/measurement/BodyEnd.astro";
+import SkipToMain from "~/components/ui/a11y/SkipToMain.astro";
 
 interface Props {
-  metadata: Metadata;
   collection?: keyof DataEntryMap;
   entry?: DataEntryMap[keyof DataEntryMap][string];
+  metadata: Metadata;
   page?: Page;
 }
 
-const { metadata, collection, entry, page } = Astro.props;
+const { collection, entry, metadata, page } = Astro.props;
 
 const url = siteUrl(metadata.canonical ?? Astro.url.pathname);
-
-const structuredData = createStructuredData(metadata, url, entry, page);
 
 const pagefindAttr = collection ? { "data-pagefind-filter": `collection:${collection}` } : {};
 ---
 
 <!doctype html>
 <html lang={siteOptions.locale}>
-  <Head entry={entry} metadata={metadata} url={url}>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-    {
-      metadata.schema === "searchResultsPage" && (
-        <script type="module" src="/astro-skeleton/pagefind/pagefind-ui.js" />
-      )
-    }
-    <HeadEnd />
+  <Head entry={entry} metadata={metadata} page={page} url={url}>
+    <HeadEnd slot="end" />
   </Head>
 
   <body

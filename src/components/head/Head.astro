@@ -1,7 +1,9 @@
 ---
+import type { Page } from "astro";
 import type { DataEntryMap } from "astro:content";
 import type { Metadata } from "~/types";
 import { siteOptions } from "~/site.config";
+import { createStructuredData } from "~/lib/schema";
 import { siteUrl } from "~/lib/urls";
 import "~/styles/global.css";
 
@@ -9,40 +11,52 @@ interface Props {
   entry?: DataEntryMap[keyof DataEntryMap][string];
   metadata: Metadata;
   url: URL;
+  page?: Page;
 }
 
-const { entry, metadata, url } = Astro.props;
+const { entry, metadata, page, url } = Astro.props;
 
-const metaTitle = `${metadata.title} ${siteOptions.titleSeparator} ${siteOptions.name}`;
+const metaTitle =
+  metadata.seoTitle ?? `${metadata.title} ${siteOptions.titleSeparator} ${siteOptions.name}`;
 
 const opengraphImage = siteUrl(entry?.data.image?.src.src ?? "opengraph.webp");
+
+const structuredData = createStructuredData(metadata, url, entry, page);
 ---
 
 <head>
   <meta charset="utf-8" />
-  <title data-pagefind-meta="title">{metaTitle}</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="title" content={metaTitle} />
+  <title>{metaTitle}</title>
+  <meta data-pagefind-meta={`title:${metadata.title}`} />
   <meta name="description" content={metadata.description} />
-  <meta name="generator" content={Astro.generator} />
   <link rel="canonical" href={url} />
+  {metadata.noindex && <meta name="robots" content="noindex" />}
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content={url} />
   <meta property="og:title" content={metaTitle} />
   <meta property="og:description" content={metadata.description} />
   <meta property="og:image" content={opengraphImage} />
+  <meta property="og:site_name" content={siteOptions.name} />
+  <meta property="og:locale" content={siteOptions.locale.replace("-", "_")} />
 
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content={url} />
-  <meta property="twitter:title" content={metaTitle} />
-  <meta property="twitter:description" content={metadata.description} />
-  <meta property="twitter:image" content={opengraphImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content={siteUrl()} />
+  <meta name="twitter:title" content={metaTitle} />
+  <meta name="twitter:description" content={metadata.description} />
+  <meta name="twitter:image" content={opengraphImage} />
 
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+  <meta name="generator" content={Astro.generator} />
+
+  <link rel="sitemap" href={siteUrl("sitemap-index.xml")} />
   <link
     rel="alternate"
     type="application/rss+xml"
-    title=`${siteOptions.name}`
+    title={siteOptions.name}
     href={siteUrl("rss.xml")}
   />
 
@@ -53,5 +67,13 @@ const opengraphImage = siteUrl(entry?.data.image?.src.src ?? "opengraph.webp");
     rel="stylesheet"
   />
 
-  <slot />
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+  {
+    metadata.schema === "searchResultsPage" && (
+      <script type="module" src="/pagefind/pagefind-ui.js" />
+    )
+  }
+
+  <slot name="end" />
 </head>

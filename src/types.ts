@@ -8,6 +8,8 @@ export type PostTerm = {
 export type Metadata = {
   canonical?: string;
   description: string;
+  noindex?: boolean;
   schema: string;
+  seoTitle?: string;
   title: string;
 };

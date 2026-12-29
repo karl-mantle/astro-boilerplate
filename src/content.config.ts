@@ -22,6 +22,7 @@ const pages = defineCollection({
         })
         .optional(),
       loadingOptions: loadingOptions.optional(),
+      seoTitle: z.string().optional(),
       title: z.string().min(5).max(120),
     }),
 });
@@ -50,6 +51,7 @@ const posts = defineCollection({
           .optional(),
         loadingOptions: loadingOptions.optional(),
         pubDate: z.coerce.date(),
+        seoTitle: z.string().optional(),
         tags: z.array(z.string()).default([]),
         title: z.string().min(5).max(120),
         updatedDate: z.coerce.date().optional(),
@@ -77,6 +79,7 @@ const profiles = defineCollection({
         .optional(),
       pubDate: z.coerce.date(),
       role: z.string(),
+      seoTitle: z.string().optional(),
       slug: z.string().optional(),
       tags: z.array(z.string()).default([]),
       title: z.string().min(5).max(120),
