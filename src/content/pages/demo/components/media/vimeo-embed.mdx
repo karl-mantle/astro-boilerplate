@@ -4,7 +4,7 @@ description: "Demo page for the Vimeo Embed component. See usage, examples, attr
 slug: "components/media/vimeo-embed"
 ---
 
-import Section from "~/components/blocks/Section.astro";
+import Section from "~/components/sections/Section.astro";
 import Prose from "~/components/blocks/Prose.astro";
 
 <Section class="mt-20" columns={1}>
@@ -101,7 +101,10 @@ import PreviewImage2 from "~/assets/jpg/dylann-hendricks-67c1geZr1eE-unsplash.jp
   }}
 />
 
-<EmbedVimeo url="https://vimeo.com/108018156" title="An example video without a custom preview image" />
+<EmbedVimeo
+  url="https://vimeo.com/108018156"
+  title="An example video without a custom preview image"
+/>
 
 </Section>
 

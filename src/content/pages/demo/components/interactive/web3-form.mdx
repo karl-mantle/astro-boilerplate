@@ -4,7 +4,7 @@ description: "Demo page for the Web3 Form component. See usage, examples, attrib
 slug: "components/interactive/web3-form"
 ---
 
-import Section from "~/components/blocks/Section.astro";
+import Section from "~/components/sections/Section.astro";
 import Prose from "~/components/blocks/Prose.astro";
 
 <Section class="mt-20" columns={1}>
@@ -18,7 +18,10 @@ An example contact form that sends submissions to an e-mail inbox via the [Web3 
 
 import Web3ContactForm from "~/components/forms/Web3ContactForm.astro";
 
-<Web3ContactForm accessKey="d46263ac-da24-498f-b856-bfeaf078a85c" siteKey="0x4AAAAAABhqUtSMp27iLYrQ" />
+<Web3ContactForm
+  accessKey="d46263ac-da24-498f-b856-bfeaf078a85c"
+  siteKey="0x4AAAAAABhqUtSMp27iLYrQ"
+/>
 
 </Section>
 
@@ -41,7 +44,10 @@ laboris nisi ut aliquip ex ea commodo consequat.
 
 import Web3ContactForm from "~/components/forms/Web3ContactForm.astro";
 
-<Web3ContactForm accessKey="d46263ac-da24-498f-b856-bfeaf078a85c" siteKey="0x4AAAAAABhqUtSMp27iLYrQ" />
+<Web3ContactForm
+  accessKey="d46263ac-da24-498f-b856-bfeaf078a85c"
+  siteKey="0x4AAAAAABhqUtSMp27iLYrQ"
+/>
 
 </Section>
 ```
