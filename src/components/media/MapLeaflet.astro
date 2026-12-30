@@ -26,8 +26,6 @@ const { mapOptions, class: className, ...rest } = Astro.props;
 <figure
   class:list={["mb-4 flex w-full flex-col justify-center gap-4 md:mb-8", className]}
   {...rest}
-  role="group"
-  aria-labelledby={`${mapOptions.id}-caption`}
 >
   <div
     id={mapOptions.id}
@@ -42,13 +40,7 @@ const { mapOptions, class: className, ...rest } = Astro.props;
     data-markers={JSON.stringify(mapOptions.markers ?? [])}
   >
   </div>
-  {
-    mapOptions.caption && (
-      <figcaption id={`${mapOptions.id}-caption`} class="text-center text-sm">
-        {mapOptions.caption}
-      </figcaption>
-    )
-  }
+  {mapOptions.caption && <figcaption class="text-center text-sm">{mapOptions.caption}</figcaption>}
   <slot />
 </figure>
 

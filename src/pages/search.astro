@@ -14,7 +14,7 @@ import Base from "~/layouts/Base.astro";
   <section
     class="relative mx-auto mt-20 mb-4 grid max-w-5xl grid-cols-1 place-content-start gap-4 px-4 md:mb-12"
   >
-    <h1>Search this site</h1>
+    <h1 id="search-label">Search this site</h1>
     <div id="search" class="w-full"></div>
   </section>
 </Base>
@@ -25,7 +25,7 @@ import Base from "~/layouts/Base.astro";
   function initSearch() {
     const queryString = window.location.search;
     const urlParams = new URLSearchParams(queryString);
-    const searchString = urlParams.get("q");
+    const searchQuery = urlParams.get("q");
 
     const pagefind = new PagefindUI({
       element: "#search",
@@ -43,8 +43,12 @@ import Base from "~/layouts/Base.astro";
         return result;
       },
     });
-    if (searchString) {
-      pagefind.triggerSearch(searchString);
+    document
+      .querySelector("#search .pagefind-ui__search-input")
+      ?.setAttribute("aria-labelledby", "search-label");
+
+    if (searchQuery) {
+      pagefind.triggerSearch(searchQuery);
     }
 
     /* filter js */
