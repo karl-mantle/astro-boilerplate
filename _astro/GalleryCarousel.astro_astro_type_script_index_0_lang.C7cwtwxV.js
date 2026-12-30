@@ -1,0 +1,1 @@
+import{S as e}from"./swiper-bundle.BfdK0_PQ.js";/* empty css                               */function i(){document.querySelector(".swiper")&&new e(".swiper",{slidesPerView:1,spaceBetween:12,loop:!0,navigation:{nextEl:".swiper-button-next",prevEl:".swiper-button-prev"},pagination:{el:".swiper-pagination",clickable:!0}})}document.addEventListener("DOMContentLoaded",i);

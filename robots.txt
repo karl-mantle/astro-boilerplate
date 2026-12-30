@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://astro-skeleton.kinsta.page/sitemap-index.xml
