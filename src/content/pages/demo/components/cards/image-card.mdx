@@ -6,7 +6,7 @@ slug: "components/cards/image"
 
 import Section from "~/components/sections/Section.astro";
 import Prose from "~/components/blocks/Prose.astro";
-import CardsCarousel from "~/components/blocks/CardsCarousel.astro";
+import CardCarousel from "~/components/blocks/CardCarousel.astro";
 import Marquee from "~/components/blocks/Marquee.astro";
 
 import Image1 from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
@@ -122,12 +122,12 @@ import CardImage from "~/components/cards/CardImage.astro";
 ### 3 Column Carousel
 
 </Prose>
-<CardsCarousel columns={3}>
+<CardCarousel columns={3}>
 <CardImage image={{ src: Image1, alt: "" }} />
 <CardImage image={{ src: Image2, alt: "" }} />
 <CardImage image={{ src: Image3, alt: "" }} />
 <CardImage image={{ src: Image4, alt: "" }} />
-</CardsCarousel>
+</CardCarousel>
 </Section>
 
 <Section columns={1}>
@@ -136,7 +136,7 @@ import CardImage from "~/components/cards/CardImage.astro";
 ### 4 Column Carousel
 
 </Prose>
-<CardsCarousel columns={4}>
+<CardCarousel columns={4}>
 <CardImage image={{ src: Image1, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
 <CardImage image={{ src: Image2, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
 <CardImage image={{ src: Image3, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
@@ -145,7 +145,7 @@ import CardImage from "~/components/cards/CardImage.astro";
 <CardImage image={{ src: Image2, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
 <CardImage image={{ src: Image3, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
 <CardImage image={{ src: Image4, alt: "" }} layout={{ aspect: "square", objectFit: "cover" }}/>
-</CardsCarousel>
+</CardCarousel>
 </Section>
 
 import Logo1 from "~/assets/jpg/hayden-walker-ihiEd-_4TNY-unsplash.jpg";

@@ -6,7 +6,7 @@ slug: "components/cards/clickable"
 
 import Section from "~/components/sections/Section.astro";
 import Prose from "~/components/blocks/Prose.astro";
-import CardsCarousel from "~/components/blocks/CardsCarousel.astro";
+import CardCarousel from "~/components/blocks/CardCarousel.astro";
 import PreviewImage from "~/assets/jpg/mick-nsenga-50XwniKxiXI-unsplash.jpg";
 
 <Section class="mt-20" columns={3}>
@@ -271,7 +271,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
 ### 2 Column Carousel
 
 </Prose>
-<CardsCarousel columns={2}>
+<CardCarousel columns={2}>
 <CardClickable
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
@@ -342,7 +342,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     direction: "row",
   }}
 />
-</CardsCarousel>
+</CardCarousel>
 </Section>
 
 <Section columns={1}>
@@ -351,7 +351,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
 ### 3 Column Carousel
 
 </Prose>
-<CardsCarousel columns={3}>
+<CardCarousel columns={3}>
 <CardClickable 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -402,7 +402,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     label: "Optional aria label",
   }}
 />
-</CardsCarousel>
+</CardCarousel>
 </Section>
 
 <Section class="mb-4 md:mb-12" columns={1}>

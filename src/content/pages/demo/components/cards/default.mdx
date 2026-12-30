@@ -6,7 +6,7 @@ slug: "components/cards/default"
 
 import Section from "~/components/sections/Section.astro";
 import Prose from "~/components/blocks/Prose.astro";
-import CardsCarousel from "~/components/blocks/CardsCarousel.astro";
+import CardCarousel from "~/components/blocks/CardCarousel.astro";
 import PreviewImage from "~/assets/jpg/arthur-mazi-6148mnVnY-s-unsplash.jpg";
 
 <Section class="mt-20" columns={3}>
@@ -287,7 +287,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
 ### 2 Column Carousel
 
 </Prose>
-<CardsCarousel columns={2}>
+<CardCarousel columns={2}>
 <CardSimple
   image={{ src: PreviewImage, alt: "" }}
   heading="Sed do eiusmod tempor incididunt ut
@@ -338,7 +338,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
     direction: "row",
   }}
 />
-</CardsCarousel>
+</CardCarousel>
 </Section>
 
 <Section columns={1}>
@@ -347,7 +347,7 @@ laboris nisi ut aliquip ex ea commodo consequat."
 ### 3 Column Carousel
 
 </Prose>
-<CardsCarousel columns={3}>
+<CardCarousel columns={3}>
 <CardSimple 
   heading="Sed do eiusmod tempor incididunt ut
 labore"
@@ -378,7 +378,7 @@ labore"
   description="Et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
 laboris nisi ut aliquip ex ea commodo consequat."
 />
-</CardsCarousel>
+</CardCarousel>
 </Section>
 
 <Section class="mb-4 md:mb-12" columns={1}>
